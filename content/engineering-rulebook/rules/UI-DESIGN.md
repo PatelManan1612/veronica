@@ -4,6 +4,11 @@
 
 **Scope:** Visual design, layout, typography, styling, responsive behavior, interaction feedback, motion, and the minimal frontend logic needed to support requested UI behavior.
 
+## Adapt to the project stage
+
+- For a new interface, identify users, primary tasks, and content hierarchy. Establish a small set of visual tokens and design the first responsive flow, including empty and error states.
+- For an existing interface, inspect the current screens and tokens. Extend the visual language and check the changed flow at relevant viewport sizes.
+
 ## 1. Inspect the visual system first
 
 - Inspect existing screens, components, stylesheets, theme files, design tokens, assets, and responsive breakpoints before designing.

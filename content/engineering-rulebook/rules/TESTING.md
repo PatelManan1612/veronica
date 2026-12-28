@@ -1,5 +1,10 @@
 # TESTING — Quality and Verification Rules
 
+## Adapt to the project stage
+
+- For a new project, turn acceptance criteria into tests for the first working slice. Set up the test runner when there is behavior to verify.
+- For an existing project, inspect the test suite and reproduce the affected behavior. Add focused regression coverage and run relevant existing checks.
+
 ## 1. Test strategy
 
 - Choose tests based on risk, behavior, and architecture.

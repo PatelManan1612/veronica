@@ -1,5 +1,10 @@
 # DATABASE — Data Modeling and Persistence Rules
 
+## Adapt to the project stage
+
+- For a new data model, start with the domain and access patterns. Choose persistence only when the feature needs it and document initial constraints.
+- For an existing model, inspect schemas, queries, and data volume. Plan compatible migrations and verify behavior with representative data.
+
 ## 1. Model the domain
 
 - Understand entities, relationships, ownership, lifecycle, and invariants before designing tables or collections.

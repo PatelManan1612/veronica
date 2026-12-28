@@ -1,5 +1,10 @@
 # API-DESIGN — HTTP, REST, GraphQL, Webhooks and Service Contracts
 
+## Adapt to the project stage
+
+- For a new API, identify consumers and their first use cases. Draft a small contract with example requests, responses, and failure behavior before implementing handlers.
+- For an existing API, inspect callers and current schemas. Preserve established contracts and plan explicit migrations for breaking changes.
+
 ## 1. Contract-first thinking
 
 - Define the consumer need and resource/action semantics before choosing endpoint shape.

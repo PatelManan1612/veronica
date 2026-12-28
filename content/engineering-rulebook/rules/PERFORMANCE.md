@@ -1,5 +1,10 @@
 # PERFORMANCE — Performance and Efficiency Rules
 
+## Adapt to the project stage
+
+- For a new project, define practical performance budgets for the first user journey. Measure a baseline as soon as a representative implementation exists.
+- For an existing project, reproduce the reported issue with representative conditions. Compare measurements before and after a focused change.
+
 ## 1. Measure first
 
 - Define the user-visible performance problem and target.

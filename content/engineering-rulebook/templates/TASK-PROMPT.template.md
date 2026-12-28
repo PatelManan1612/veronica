@@ -8,15 +8,18 @@
 - Out of scope:
 
 ## Task type
+
+Project stage
+[New / prototype / existing / maintenance]
 [UI-only / Frontend / Backend / API / Database / System Design / Testing / DevOps / Documentation]
 
 ## Applicable instructions
 - `MASTER.md`
-- `PROJECT.md`
+- `PROJECT.md` when present
 - Relevant files in `rules/`
 
-## Existing behavior
-[What currently happens? Include relevant route, module, endpoint, screen, or workflow.]
+## Starting point
+[For a new project, describe the available assets and decisions. For an existing project, describe current behavior and relevant entry points.]
 
 ## Expected behavior
 [Describe observable acceptance criteria.]
@@ -29,8 +32,8 @@
 - Performance/accessibility:
 
 ## Implementation expectations
-- Inspect before changing.
-- Follow existing project conventions.
+- Identify the first usable milestone for a new project.
+- Inspect existing code and follow established conventions when present.
 - Prefer minimal, focused changes.
 - Do not invent missing project details.
 - Explain any necessary scope expansion before proceeding.

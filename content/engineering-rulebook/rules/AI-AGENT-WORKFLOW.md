@@ -2,6 +2,13 @@
 
 This file defines a disciplined workflow for AI agents operating in a repository.
 
+## Choose a starting workflow
+
+- New project — establish users, scope, constraints, acceptance criteria, and a first working slice. Record decisions and scaffold only the pieces needed for that slice.
+- Existing project — inspect the current behavior and conventions, identify affected callers and tests, then plan a focused change.
+- Partial project — compare the intended scope with the code that actually runs. List gaps and extend the working foundation incrementally.
+- Ask for clarification when a missing decision materially changes the outcome. Otherwise state a reversible assumption and proceed.
+
 ## 1. Classify the task
 
 Identify whether the task is:
@@ -17,7 +24,7 @@ Identify whether the task is:
 - Documentation.
 - Cross-cutting.
 
-Read only the relevant specialist rules plus `MASTER.md` and `PROJECT.md`.
+Read only the relevant specialist rules plus `MASTER.md` and `PROJECT.md` when present.
 
 ## 2. Reconnaissance
 

@@ -2,7 +2,7 @@
 
 ## Local release
 
-Version 0.2.0 provides a packaged stdio server, a local HTTP endpoint, a modular registry and the read-only Engineering Rulebook. The supplied Markdown is bundled with the package. A public GitHub source can be selected through the documented environment settings.
+Version 1.0.0 provides a packaged stdio server, a local HTTP endpoint, a modular registry and the read-only Engineering Rulebook. The supplied Markdown is bundled with the package. A public GitHub source can be selected through the documented environment settings.
 
 Run `npm ci` followed by `npm run verify` to check TypeScript, lint, unit tests, stdio and HTTP. The HTTP smoke test requires an available loopback port. Set `SMOKE_PORT` if port 3187 is occupied.
 

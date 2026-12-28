@@ -1,6 +1,6 @@
 # VERONICA
 
-VERONICA is a modular MCP server with an Engineering Rulebook module. Version 0.2.0 supports local HTTP and stdio clients.
+VERONICA is a modular MCP server with an Engineering Rulebook module. Version 1.0.0 supports local HTTP and stdio clients.
 
 ## Run locally
 

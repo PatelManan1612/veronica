@@ -2,6 +2,11 @@
 
 **Scope:** Business logic, services, jobs, integrations, server runtime, and application boundaries.
 
+## Adapt to the project stage
+
+- For a new service, identify the first business workflow and its inputs and outputs. Implement one complete path with clear boundaries before adding layers.
+- For an existing service, trace the workflow through handlers, business logic, and storage. Extend the established boundaries and verify affected callers.
+
 ## 1. Layering and responsibility
 
 - Follow the existing architecture; keep transport/controller concerns separate from business rules and persistence where appropriate.

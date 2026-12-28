@@ -2,7 +2,13 @@
 
 These rules apply to every software task, regardless of language, framework, platform, or architecture.
 
+They cover new projects, existing systems, and partially built repositories. Choose the workflow that matches the available code and the user's requested outcome.
+
 ## 1. Understand before acting
+
+- Determine the starting point. An empty directory, a prototype, and a maintained product call for different approaches.
+- For a new project, establish the goal, users, scope, constraints, and first usable outcome. Record material assumptions before choosing a stack.
+- For an existing project, inspect the available instructions, structure, and behavior. For a partial project, distinguish working components from plans and placeholders.
 
 - Read the relevant instructions, project documentation, package manifests, configuration, and nearby implementation before changing code.
 - Identify the actual task type: UI-only, frontend logic, backend, API, database, infrastructure, testing, documentation, or cross-cutting.
@@ -11,7 +17,10 @@ These rules apply to every software task, regardless of language, framework, pla
 - Ask one focused question only when a missing detail blocks a safe or correct implementation. Otherwise make a reasonable, reversible assumption and state it.
 - Do not start a broad rewrite when a focused change satisfies the requirement.
 
-## 2. Protect the existing project
+## 2. Establish or preserve project conventions
+
+- When conventions do not exist, choose a small, coherent structure and document the decisions that will guide future work.
+- Build a thin end-to-end slice before expanding the architecture. Add dependencies and layers when the requested behavior justifies them.
 
 - Preserve the current architecture, naming, formatting, dependency choices, and conventions unless there is a clear reason to change them.
 - Prefer the smallest complete change that correctly solves the problem.

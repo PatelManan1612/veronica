@@ -2,14 +2,15 @@
 
 A reusable, language- and framework-independent instruction system for AI coding agents.
 
-**Version:** 1.0  
+**Version:** 1.1
+
 **Prepared:** 2026-12-28
 
 ## Purpose
 
 Use these rulebooks to guide AI agents working on UI-only tasks, frontend logic, backend services, databases, system design, security, testing, documentation, DevOps, and AI-enabled workflows.
 
-The rules are intentionally technology-agnostic unless a rule explicitly says otherwise. Add a project-specific `PROJECT.md` to describe the actual stack and local conventions.
+The rules are technology-agnostic unless a rule explicitly says otherwise. They apply to new projects, prototypes, and maintained systems. Add a project-specific `PROJECT.md` to describe agreed decisions and verified conventions.
 
 ## Quick start
 
@@ -19,6 +20,10 @@ The rules are intentionally technology-agnostic unless a rule explicitly says ot
 4. Create `PROJECT.md` from `templates/PROJECT.template.md`.
 5. Tell the agent which specialist files apply to the task.
 6. Use the adapter instructions below if your coding agent expects a particular filename.
+
+For a new project, begin with the goal, constraints, acceptance criteria, and a first usable milestone. Record undecided choices in `PROJECT.md` as proposals.
+
+For an existing project, inspect the code and available commands first. Record observed conventions in `PROJECT.md` and select the specialist rules relevant to the change. For a partial project, identify what already works and what remains.
 
 ## Recommended repository layout
 
@@ -66,14 +71,14 @@ For portability, keep the canonical rules in Markdown and make each tool-specifi
 ```md
 # Repository AI Instructions
 
-Before making changes, read:
+Before making changes, read the available instructions:
 - `MASTER.md`
-- `PROJECT.md`
+- `PROJECT.md` when present
 - The relevant specialist files in `rules/`
 
-Apply the most specific applicable instruction. Inspect the existing codebase before editing.
+Apply the most specific applicable instruction. For a new project, establish the first milestone and initial structure. For an existing project, inspect the current codebase before editing.
 Do not invent project details, dependencies, commands, test results, or requirements.
-Follow existing architecture and conventions unless the task explicitly requires a justified change.
+Follow established conventions when available. Record important decisions as the project takes shape.
 Run relevant checks and report exactly what was and was not verified.
 ```
 

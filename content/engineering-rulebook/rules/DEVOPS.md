@@ -1,5 +1,10 @@
 # DEVOPS — Build, CI/CD, Infrastructure and Operations
 
+## Adapt to the project stage
+
+- For a new project, define the simplest reproducible install, build, and run workflow. Add delivery automation when the first runnable artifact exists.
+- For an existing project, inspect current pipelines and deployment conventions. Make focused changes and verify the affected build or release steps.
+
 ## 1. Environment discipline
 
 - Keep development, test, staging, and production environments clearly separated.

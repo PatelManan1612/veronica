@@ -1,6 +1,22 @@
 {
   "name": "veronica",
-  "version": "0.2.0",
+  "version": "1.0.0",
+  "description": "A modular Model Context Protocol server for AI agents, starting with the Universal AI Engineering Rulebook.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "engineering-rulebook",
+    "typescript"
+  ],
+  "homepage": "https://veronica-lovat.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatelManan1612/veronica.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PatelManan1612/veronica/issues"
+  },
   "private": true,
   "type": "module",
   "bin": {

@@ -2,6 +2,8 @@
 
 > Fill this file with verified project facts. Do not leave example values as if they were real.
 
+For a new project, distinguish agreed decisions, proposals, and open questions. For an existing project, record observed behavior and verified commands. Update this file as decisions and implementation change.
+
 ## 1. Project overview
 
 - **Project name:**
@@ -9,6 +11,9 @@
 - **Primary users:**
 - **Platforms:**
 - **Current status:**
+- **Project stage:** new / prototype / active / maintenance
+- **First usable milestone or current delivery goal:**
+- **Open decisions and assumptions:**
 
 ## 2. Technology stack
 

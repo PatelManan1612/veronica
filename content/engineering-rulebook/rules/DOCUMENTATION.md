@@ -1,5 +1,10 @@
 # DOCUMENTATION — Technical Knowledge and Change Records
 
+## Adapt to the project stage
+
+- For a new project, document the intended users, goals, decisions, and first setup steps. Mark proposals and unverified commands clearly.
+- For an existing project, update the documentation alongside changed behavior. Check examples and links against the current implementation.
+
 ## 1. Documentation principles
 
 - Document how to use, run, configure, test, operate, and extend the project.

@@ -1,5 +1,10 @@
 # SYSTEM-DESIGN — Architecture and Distributed Systems Rules
 
+## Adapt to the project stage
+
+- For a new system, identify users, core workflows, constraints, and the first delivery milestone. Record assumptions and choose the simplest architecture that supports them.
+- For an existing system, map actual components and data flows. Evaluate changes against current constraints, compatibility, and migration effort.
+
 ## 1. Start with requirements
 
 - Clarify functional requirements and quality attributes: availability, latency, throughput, consistency, durability, security, privacy, cost, operability, and maintainability.

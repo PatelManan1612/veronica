@@ -2,6 +2,11 @@
 
 **Scope:** Application logic running on the client: components, state, routing, forms, data fetching, caching, and client-side architecture. Pair with `UI-DESIGN.md` when visual changes are involved.
 
+## Adapt to the project stage
+
+- For a new application, identify the first user journey and choose a framework and state approach that fit it. Build one runnable route with loading, empty, and failure states.
+- For an existing application, inspect routes, components, and data flow. Reuse the established patterns and verify affected interactions.
+
 ## 1. Architecture and boundaries
 
 - Follow the project's existing framework conventions and folder structure.
