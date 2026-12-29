@@ -1,44 +1,56 @@
 # VERONICA architecture
 
-## Scope
+## Runtime
 
-VERONICA is a modular MCP platform with one HTTP endpoint. The Engineering Rulebook is the first module. Its Markdown lives in a separate GitHub repository and is retrieved at runtime.
+VERONICA is a modular MCP server built with `@modelcontextprotocol/server` and `@modelcontextprotocol/client` v2. It serves both the 2026-07-28 protocol revision (with `server/discover` and the `io.modelcontextprotocol/skills` extension) and stateless 2025-era requests.
 
-This proposal is for owner review. Implementation begins after approval.
+Three entry points share one server factory, `createServer()` in `src/core/server/server.ts`:
 
-## Decisions
+- `app/api/mcp/route.ts` delegates to `handleMcpRequest()` in `src/core/transport/http.ts`, backed by `createMcpHandler()`.
+- `src/index.ts` runs a standalone Node HTTP server with the same handler plus `/api/health`.
+- `src/cli.ts` runs `serveStdio()` for stdio clients.
 
-- TypeScript on Node.js, npm, Zod, Vitest, ESLint and Prettier follow the requested stack.
-- Use the official TypeScript SDK and Streamable HTTP at /api/mcp. Create a fresh server and transport per request. The SDK main branch documents a newer factory API and legacy protocol support. Pin a published SDK version after checking its release status and testing the target clients.
-- Use a Vercel Node.js function under api/. Keep shared code under src/. Stateless requests fit independently scheduled function invocations. Long-lived sessions and resumable streams would need a separate design.
-- Keep the module registry separate from the server. Each module declares its identity and capabilities and registers tools, resources and prompts. Enable modules through configuration. Isolate initialization failures and report them in logs.
-- Put repository access behind a content provider interface. The GitHub provider owns fetching and version metadata. The rulebook service owns the catalog, search and task guidance. MCP handlers delegate to the service.
-- Cache rulebook content opportunistically in memory with an expiry. An instance may restart or run independently of others. Refresh affects the current instance only. No database or shared cache is planned.
-- Authentication and permission requirements remain pending. Public deployment must wait for that phase.
+## Layout
 
-## Proposed layout
+    app/api/{mcp,health}/route.ts       Next.js App Router handlers
+    app/llms.txt/route.ts               Agent discovery guide
+    app/styles/{globals,hologram,glass}.css
+    app/{page,layout,...}               Public site routes
+    web/{content,site}.ts               Site catalog and URLs
+    web/components/                     UI components
+    skills/<skill-id>/SKILL.md          Agent Skills (references/, scripts/, assets/)
+    content/engineering-rulebook/       Bundled rulebook Markdown
+    src/core/{config,content-root,logging,registry,server,transport}/
+    src/modules/{platform,engineering-rulebook,engineering-skills}/
+    tests/, scripts/, docs/
 
-    api/mcp.ts
-    src/core/{server,registry,config,logging}/
-    src/modules/engineering-rulebook/
-    src/integrations/github/
-    src/shared/
-    tests/
-    docs/
+`dist/api/` and the root `api/` directory were from the earlier standalone Vercel-function layout and are no longer part of the build. `tsconfig.build.json` compiles only `src/**/*.ts`; `scripts/copy-content.mjs` copies `content/engineering-rulebook/` and `skills/` into `dist/`.
 
-## Rulebook behavior
+## Modules
 
-Expose overview, master rules, listing, retrieval, search, task guidance, version and refresh operations. Provide an overview resource and reusable engineering prompts. Return source references and commit information when available. Maintain an explicit catalog of permitted files. Configuration identifies the rulebook repository and branch. The repository location has not yet been supplied.
+`ModuleRegistry` enables modules through `VERONICA_MODULES` (default `platform,engineering-rulebook,engineering-skills`). Each module declares an `id`, `description`, and `register(server)` method. Registration failures discard that server instance rather than expose partial capabilities.
+
+- `platform`: `list_modules`, `veronica://platform/info`, `plan_task`.
+- `engineering-rulebook`: catalog-allowlisted tools (`get_rulebook_overview`, `get_master_rules`, `list_rules`, `get_rule`, `search_rules`, `get_task_guidance`, `get_rulebook_version`), `veronica://rulebook/overview`, `engineering_task`. Content is read through `RulebookService` from either `LocalRulebookProvider` (default) or `GitHubRulebookProvider` (`RULEBOOK_REPOSITORY`, `RULEBOOK_BRANCH`, `RULEBOOK_DIRECTORY`) with a five-minute single-flight snapshot cache.
+- `engineering-skills`: backward-compatible `list_engineering_skills` and `get_engineering_skill` tools and `veronica://skills/...` resources over the `skills/` directory.
+
+## Skills delivery
+
+`createServer()` loads the `skills/` folder once with `loadSkills()` from `@modelcontextprotocol/server/ext/skills/node` and passes the catalog in `McpServer`'s `extensions` option. This declares `capabilities.extensions["io.modelcontextprotocol/skills"]` with `directoryRead: true` and serves:
+
+- `skills/list` and `skills/get` with verbatim frontmatter, SHA-256 digests, and byte sizes
+- `resources/read` for `skill://<id>/SKILL.md` and every supporting file
+- `resources/directory/read` for skill directories and subdirectories
+
+Legacy tools and `veronica://` resources remain for clients that cannot load MCP skills natively. See [skills research](SKILLS-RESEARCH.md) for the provider comparison and authoring contract.
 
 ## Deployment and compatibility
 
-Vercel supports Node.js functions and Web standard handlers. Function duration and instance lifetime limit long-running operations. Test real MCP initialization, discovery and invocation locally and on a deployed endpoint. Client support for resources, prompts and authentication varies. Document only combinations actually tested.
+`next.config.mjs` uses `serverExternalPackages` for the MCP packages and `outputFileTracingIncludes` to bundle the rulebook and skills into `/api/mcp`. Vercel function instances are stateless and may restart or run concurrently; rulebook caches are per-instance. Every HTTP request constructs a fresh server from the shared skills catalog. See [deployment status](DEPLOYMENT.md) and [client setup](MCP-CLIENT-SETUP.md).
 
 ## References
 
-- [MCP HTTP SDK guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/serving/http.md)
-- [SDK migration guide](https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/migration/support-2026-07-28.md)
-- [MCP transport specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)
-- [Vercel MCP guide](https://vercel.com/docs/mcp/build)
-- [Vercel Node.js runtime](https://vercel.com/docs/functions/runtimes/node-js)
-- [Vercel function configuration](https://vercel.com/docs/functions/configuring-functions)
+- [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview)
+- [MCP TypeScript SDK v2 skills guide](https://ts.sdk.modelcontextprotocol.io/v2/servers/skills)
+- [Agent Skills specification](https://agentskills.io/specification)
+- [Claude MCP skills guide](https://claude.com/docs/connectors/building/skills)

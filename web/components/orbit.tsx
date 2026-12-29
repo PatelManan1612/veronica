@@ -28,20 +28,36 @@ export function Orbit() {
               <stop stopColor="#fffdf0"/><stop offset=".35" stopColor="#ffe5a0"/>
               <stop offset=".7" stopColor="#ff9d37"/><stop offset="1" stopColor="#8c351c"/>
             </radialGradient>
+            <linearGradient id="holo-beam" x1="0" y1="1" x2="0" y2="0">
+              <stop stopColor="#ffb94f" stopOpacity=".24"/>
+              <stop offset=".55" stopColor="#ff843a" stopOpacity=".08"/>
+              <stop offset="1" stopColor="#e94725" stopOpacity="0"/>
+            </linearGradient>
             <pattern id="holo-lines" width="4" height="4" patternUnits="userSpaceOnUse">
               <path d="M0 0H4" stroke="#ffd18a" strokeOpacity=".17"/>
+              <path d="M0 2H4" stroke="#8ce5ff" strokeOpacity=".05"/>
             </pattern>
+            <filter id="holo-bloom" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="bloom"/>
+              <feMerge>
+                <feMergeNode in="bloom"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
           </defs>
           <ellipse cx="220" cy="170" rx="190" ry="154" fill="url(#holo-glow)"/>
+          <path d="M176 304 264 304 356 48 84 48Z" fill="url(#holo-beam)" pointerEvents="none"/>
           <g stroke="#80d9ef" strokeWidth=".8" opacity=".38" strokeDasharray="3 4">
             <path d="M220 32 296 52 334 100 344 155 329 229 286 275 220 292 154 275 111 229 96 155 106 100 144 52Z"/>
             <path d="M106 100 144 119 154 225 154 275M334 100 296 119 286 225 286 275M144 52l29 26M296 52l-29 26"/>
           </g>
-          <g className="holo-orbits" stroke="#f29b48" strokeWidth=".8">
+          <g className="holo-orbits" stroke="#f29b48" strokeWidth=".8" filter="url(#holo-bloom)">
             {[0, 1, 2, 3, 4].map(i => <ellipse key={i} cx="220" cy={292 + i * 3} rx={78 + i * 16} ry={13 + i * 3} opacity={.65 - i * .09}/>)}
+            <ellipse cx="220" cy="304" rx="34" ry="6" stroke="#ffd38a" opacity=".8"/>
+            <circle cx="220" cy="304" r="3" fill="#fff3d0" stroke="none"/>
             <path d="M53 176H93M347 176H387M220 21V40M220 307V331" strokeDasharray="3 4"/>
           </g>
-          <g className="holo-core">
+          <g className="holo-core" filter="url(#holo-bloom)">
             <path d="M220 52 273 82 273 221 220 252 167 221 167 82Z" fill="#4a2419" stroke="#e99844"/>
             <path d="M167 82 220 112 273 82 220 52Z" fill="#b16c30" stroke="#ffcb70"/>
             <path d="M167 82 220 112 220 252 167 221Z" fill="#583020" stroke="#eaa355"/>
@@ -55,7 +71,7 @@ export function Orbit() {
             </g>
             <path d="M184 214 211 230M230 230l27-16" stroke="#ffb550" strokeWidth="2"/>
           </g>
-          <g className="shell-panel shell-left" strokeLinejoin="round">
+          <g className="shell-panel shell-left" strokeLinejoin="round" filter="url(#holo-bloom)">
             <path d="M139 91 112 83 86 105 76 149 91 179 135 220 126 146Z" fill="#50131a" stroke="#e36b40" strokeWidth="1.5"/>
             <path d="m112 83 27 8-13 55-40-41Z" fill="url(#plate-red)" stroke="#ff9655"/>
             <path d="m86 105 40 41-35 33-15-30Z" fill="url(#plate-gold)" stroke="#f5af59"/>
@@ -75,7 +91,7 @@ export function Orbit() {
             <path d="M175 244 207 258M142 211l16-7" stroke="#ffae58" strokeWidth="2"/>
             <path d="M220 48 171 59 139 91 126 146 135 220 165 259 220 275" stroke="#ff8b54" strokeOpacity=".6" strokeWidth="2"/>
           </g>
-          <g className="shell-panel shell-right" strokeLinejoin="round">
+          <g className="shell-panel shell-right" strokeLinejoin="round" filter="url(#holo-bloom)">
             <path d="M301 91 328 83 354 105 364 149 349 179 305 220 314 146Z" fill="#50131a" stroke="#e36b40" strokeWidth="1.5"/>
             <path d="m328 83-27 8 13 55 40-41Z" fill="url(#plate-red)" stroke="#ff9655"/>
             <path d="m354 105-40 41 35 33 15-30Z" fill="url(#plate-gold)" stroke="#f5af59"/>
@@ -98,7 +114,7 @@ export function Orbit() {
           <path d="M73 94h25l22 23M367 213h-22l-19 17" stroke="#f4a454" strokeOpacity=".65"/>
           <circle cx="73" cy="94" r="3" fill="#ffd38a"/><circle cx="367" cy="213" r="3" fill="#ffd38a"/>
           <rect x="35" y="20" width="370" height="300" fill="url(#holo-lines)" opacity=".38" pointerEvents="none"/>
-          <path className="holo-scan" d="M65 38H375" stroke="#8ce5ff" strokeWidth="1.5" opacity=".5"/>
+          <path className="holo-scan" d="M65 38H375" stroke="#8ce5ff" strokeWidth="1.5" opacity=".5" filter="url(#holo-bloom)"/>
         </svg>
       </div>
       <div className="orbit-bottom">

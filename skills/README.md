@@ -33,8 +33,10 @@ Start a new agent session and ask it to design tests for a feature. Skill discov
 
 ## MCP access
 
-Use `list_engineering_skills` to discover the catalog and `get_engineering_skill` to retrieve a skill and its example. The `veronica://skills/index` resource lists skill URIs. MCP retrieval supplies instructions as content. Install the directory in the client when native skill discovery is needed.
+VERONICA serves this directory through the official [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`) using `@modelcontextprotocol/server`'s `loadSkills()`. Clients that support it discover native skills over `skills/list` and `skills/get` at `skill://<skill-id>/SKILL.md`, read `SKILL.md` and `references/example.md` via `resources/read`, and list directories via `resources/directory/read`. Each file is published with its SHA-256 digest and byte size; clients verify content against the manifest before loading it.
+
+Older clients can still use the `list_engineering_skills` and `get_engineering_skill` tools, or the `veronica://skills/index` and `veronica://skills/<skill-id>` resources. Install the directory locally in the client when native filesystem skills are needed.
 
 ## Maintenance
 
-Keep the directory and frontmatter name identical. Update the catalog in `src/modules/engineering-skills/catalog.ts` when adding or removing a skill. Run `npm test` and `npm run test:stdio` after changes. Keep examples relevant and verify them against real tasks before relying on them.
+Keep the directory and frontmatter `name` identical, use only lowercase letters, digits and single inner hyphens, and keep `description` between 20 and 1024 characters describing both what the skill does and when to use it. Add `scripts/`, `references/`, or `assets/` beside `SKILL.md` and reference them with relative paths one level deep. Update `src/modules/engineering-skills/catalog.ts` and `web/content.ts` when adding or removing a skill, then run `npm test`, `npm run test:stdio` and `npm run test:smoke`. `loadSkills(..., { strict: true })` rejects invalid skills at startup.

@@ -19,9 +19,11 @@ Client configuration locations and supported primitives vary. If the client cann
 
 ## HTTP
 
-Run `npm start` after building. Clients with Streamable HTTP support can connect to `http://127.0.0.1:3000/api/mcp`. The current implementation returns JSON responses to POST requests and does not offer a persistent event stream.
+Run `npm start` after building. Clients with Streamable HTTP support can connect to `http://127.0.0.1:3000/api/mcp`, or to the hosted endpoint in `server.json`. The server negotiates 2026-07-28 (single JSON response per request) and falls back to stateless 2025-era requests.
 
-The SDK client is covered by automated tests. Client support for individual MCP primitives varies.
+Clients that support `io.modelcontextprotocol/skills` see the 11 VERONICA skills natively (`skills/list`, `skills/get`, `skill://` resources). OpenCode exposes them as `veronica:<skill-id>` with digest pinning; Claude Code v2.1.331+ and claude.ai connectors v2.1.347+ load them through the Skills extension. Older clients can use `list_engineering_skills` and `get_engineering_skill` instead.
+
+The SDK client and `SkillsClient` are covered by automated tests. Client support for individual MCP primitives varies.
 
 ## OpenCode
 
@@ -58,6 +60,6 @@ For OpenCode V1, place the same server object directly under `mcp` and set `enab
 }
 ```
 
-Run `opencode mcp list` to check the connection. In OpenCode, ask it to use VERONICA's `get_master_rules` or `get_task_guidance` tool. OpenCode starts the server automatically.
+Run `opencode mcp list` to check the connection. In OpenCode, ask it to use VERONICA's `get_master_rules` or `get_task_guidance` tool, or invoke a skill such as `veronica:design-tests`. OpenCode starts the server automatically.
 
 See the [OpenCode MCP documentation](https://opencode.ai/docs/mcp-servers/) and [V1 documentation](https://opencode.ai/v1/docs/mcp-servers/).

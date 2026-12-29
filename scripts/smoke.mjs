@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
 import { URL } from "node:url";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { SkillsClient } from "@modelcontextprotocol/client/ext/skills";
 
 const port = process.env.SMOKE_PORT ?? "3187";
 const server = spawn(process.execPath, ["dist/src/index.js"], {
@@ -74,6 +74,24 @@ try {
   assert.equal(skill.isError, undefined);
   assert(JSON.stringify(skill.content).includes("design-tests"));
   console.log("PASS engineering skill discovery and retrieval");
+  const skillClient = new SkillsClient(client);
+  assert.equal(skillClient.supported, true);
+  assert.equal(skillClient.directoryRead, true);
+  const listing = await skillClient.list();
+  assert.deepEqual(listing.invalid, []);
+  assert.equal(listing.skills.length, 11);
+  const entry = listing.skills.find((s) => s.uri === "skill://design-tests/SKILL.md");
+  assert(entry, "design-tests skill missing from skills/list");
+  const instructions = await skillClient.read(entry);
+  assert.equal(instructions.verified, true);
+  assert.deepEqual(instructions.frontmatter, entry.frontmatter);
+  const example = await skillClient.read(entry, "references/example.md");
+  assert.equal(example.verified, true);
+  const single = await skillClient.get(entry.uri);
+  assert.equal(single.skill.uri, entry.uri);
+  const dir = await skillClient.readDirectory("skill://design-tests");
+  assert(dir.resources.some((r) => r.uri === "skill://design-tests/references"));
+  console.log("PASS MCP skills extension (list, get, verified read, directory read)");
   const resources = await client.listResources();
   assert(
     resources.resources.some(

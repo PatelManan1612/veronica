@@ -12,12 +12,34 @@ const readSkillFile = (id: SkillId, example = false) =>
     "utf8",
   );
 
+function frontmatter(markdown: string) {
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match?.[1]) return new Map<string, string>();
+  const fields = new Map<string, string>();
+  for (const line of match[1].split(/\r?\n/)) {
+    const separator = line.indexOf(":");
+    if (separator > 0) {
+      fields.set(line.slice(0, separator).trim(), line.slice(separator + 1).trim());
+    }
+  }
+  return fields;
+}
+
 function describeSkill(id: SkillId, markdown: string) {
-  const match = markdown.match(/^---\r?\nname: ([^\r\n]+)\r?\ndescription: ([^\r\n]+)\r?\n---/);
-  if (!match || match[1] !== id || !match[2]) throw new Error(`Invalid skill metadata: ${id}`);
-  const description: unknown = JSON.parse(match[2]);
-  if (typeof description !== "string") throw new Error(`Invalid description: ${id}`);
-  return { id, description, uri: `veronica://skills/${id}` };
+  const fields = frontmatter(markdown);
+  const name = fields.get("name");
+  const raw = fields.get("description");
+  if (name !== id || !raw) throw new Error(`Invalid skill metadata: ${id}`);
+  const description: unknown = raw?.startsWith('"') ? JSON.parse(raw) : raw;
+  if (typeof description !== "string" || !description.trim()) {
+    throw new Error(`Invalid description: ${id}`);
+  }
+  return {
+    id,
+    description,
+    uri: `veronica://skills/${id}`,
+    skillUri: `skill://${id}/SKILL.md`,
+  };
 }
 
 async function listSkills() {

@@ -13,6 +13,7 @@ The Next.js App Router serves the public site and the existing MCP endpoints.
 | `/updates/[slug]` | Individual announcement |
 | `/api/mcp` | MCP endpoint |
 | `/api/health` | Health response |
+| `/llms.txt` | Agent discovery guide |
 
 ## Publish an announcement
 
@@ -24,7 +25,7 @@ Run `npm run check` and `npm run test:web` before deploying. The latter builds t
 
 The public catalog lives in `web/content.ts`. Tests check that its IDs match the MCP catalog. Update both when adding or removing a skill.
 
-Shared navigation and metadata live in `app/layout.tsx`. Visual tokens and responsive layouts live in `app/globals.css`. The connection guide and illustration live in `web/components/`.
+Shared navigation and metadata live in `app/layout.tsx`. Global styles are loaded in cascade order from `app/styles/globals.css` (tokens, layout, spark canvases), `app/styles/hologram.css` (hologram scenes and motion), and `app/styles/glass.css` (frosted surfaces). The connection guide and illustration live in `web/components/`.
 
 ## Deploy to Vercel
 

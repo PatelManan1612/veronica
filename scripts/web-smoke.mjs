@@ -1,8 +1,7 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
 import { URL } from "node:url";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 
 const port = process.env.WEB_SMOKE_PORT ?? "3188";
 const base = "http://127.0.0.1:" + port;

@@ -1,0 +1,62 @@
+:root {
+  --bg: #100d12;
+  --panel: #20151b;
+  --line: #3c2930;
+  --text: #fff1dc;
+  --muted: #c5b2ae;
+  --accent: #ffc36a;
+}
+.index { color: #bca3a0; }
+.hologram {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.hologram .orbit-top, .hologram .orbit-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  font-size: .63rem;
+  color: #e2a86c;
+}
+.hologram .orbit-top { border-bottom: 1px solid #e9a46e2e; }
+.hologram .orbit-bottom { border-top: 1px solid #e9a46e2e; }
+.hologram .orbit-bottom i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 7px;
+  box-shadow: 0 0 10px #ff914b99;
+}
+.hologram-scene { position: relative; overflow: hidden; }
+.hologram .orbit-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 8px #e8703229); }
+.shell-panel {
+  transform-box: view-box;
+  transform-origin: 220px 163px;
+  transform: translate(0, 0);
+  transition: transform 900ms cubic-bezier(.22,.75,.18,1);
+}
+.is-open .shell-left { transform: translate(-53px, -7px) rotate(-4deg); }
+.is-open .shell-right { transform: translate(53px, -7px) rotate(4deg); }
+.core-light { animation: core-pulse 3s ease-in-out infinite; }
+.holo-scan { animation: scan 6s linear infinite; }
+.holo-toggle {
+  border-radius: 7px;
+  color: #ffd494;
+  padding: 7px 11px;
+  font: 600 .72rem var(--mono);
+}
+@keyframes core-pulse { 50% { opacity: .76; } }
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  12%, 85% { opacity: .35; }
+  100% { transform: translateY(245px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell-panel { transition: none; }
+  .core-light, .holo-scan { animation: none; }
+}

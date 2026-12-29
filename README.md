@@ -47,6 +47,7 @@ The provider resolves the branch to a commit and reads the catalog files from th
 
 ## Capabilities
 
+- MCP 2026-07-28 with the `io.modelcontextprotocol/skills` extension: `skills/list`, `skills/get`, `resources/read` and `resources/directory/read` under `skill://`, with SHA-256 digests and verbatim frontmatter.
 - `list_modules` lists enabled modules.
 - `get_rulebook_overview`, `get_master_rules`, `list_rules`, `get_rule`, `search_rules`, `get_task_guidance` and `get_rulebook_version` provide rulebook access.
 - `veronica://platform/info` and `veronica://rulebook/overview` provide resources.
@@ -56,7 +57,7 @@ Set `VERONICA_MODULES` to a comma-separated list of module IDs. The default is `
 
 ## Engineering skills
 
-The [skills library](skills/README.md) contains independently installable Agent Skills. MCP clients can use `list_engineering_skills`, `get_engineering_skill` and the `veronica://skills/index` resource to discover and read them. See the [research and evaluation notes](docs/SKILLS-RESEARCH.md) for the format, sources and validation approach.
+The [skills library](skills/README.md) contains independently installable Agent Skills following the [Agent Skills specification](https://agentskills.io/specification). Native MCP clients load them at `skill://<skill-id>/SKILL.md`; older clients can use `list_engineering_skills`, `get_engineering_skill` and the `veronica://skills/index` resource. See the [research and evaluation notes](docs/SKILLS-RESEARCH.md) for the provider comparison, sources and validation approach.
 
 ## Verification
 

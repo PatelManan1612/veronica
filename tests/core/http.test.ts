@@ -1,5 +1,5 @@
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { SkillsClient } from "@modelcontextprotocol/client/ext/skills";
 import { describe, expect, it } from "vitest";
 import { handleMcpRequest } from "../../src/core/transport/http.js";
 
@@ -37,6 +37,19 @@ describe("MCP HTTP endpoint", () => {
       expect(
         (await client.getPrompt({ name: "plan_task" })).messages,
       ).toHaveLength(1);
+      const skills = new SkillsClient(client);
+      expect(skills.supported).toBe(true);
+      expect(skills.directoryRead).toBe(true);
+      const { skills: entries, invalid } = await skills.list();
+      expect(invalid).toEqual([]);
+      expect(entries).toHaveLength(11);
+      expect(entries[0]?.frontmatter.name).toBe(entries[0]?.uri.split("/").at(-2));
+      const instructions = await skills.read(entries[0]!);
+      expect(instructions.verified).toBe(true);
+      expect(instructions.frontmatter).toEqual(entries[0]?.frontmatter);
+      const example = await skills.read(entries[0]!, "references/example.md");
+      expect(example.verified).toBe(true);
+      expect((await skills.get(entries[0]!.uri)).skill.uri).toBe(entries[0]?.uri);
     } finally {
       await client.close();
     }

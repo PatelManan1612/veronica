@@ -21,13 +21,30 @@ function HoloModel({ model }: { model: Model }) {
             <stop stopColor="#ffb46c" stopOpacity=".9"/><stop offset=".5" stopColor="#ae362b" stopOpacity=".65"/><stop offset="1" stopColor="#612332" stopOpacity=".8"/>
           </linearGradient>
           <radialGradient id="model-halo"><stop stopColor="#ff843a" stopOpacity=".35"/><stop offset="1" stopColor="#ff843a" stopOpacity="0"/></radialGradient>
+          <linearGradient id="model-beam" x1="0" y1="1" x2="0" y2="0">
+            <stop stopColor="#ffb46c" stopOpacity=".22"/>
+            <stop offset="1" stopColor="#ff843a" stopOpacity="0"/>
+          </linearGradient>
+          <pattern id="model-lines" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M0 0H4" stroke="#ffd18a" strokeOpacity=".14"/>
+            <path d="M0 2H4" stroke="#8ce5ff" strokeOpacity=".04"/>
+          </pattern>
+          <filter id="model-bloom" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="bloom"/>
+            <feMerge>
+              <feMergeNode in="bloom"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
         </defs>
         <ellipse cx="160" cy="88" rx="126" ry="82" fill="url(#model-halo)"/>
-        <g stroke="#eaa25f" strokeWidth=".8">
+        <path d="M132 166 188 166 250 26 70 26Z" fill="url(#model-beam)" pointerEvents="none"/>
+        <g stroke="#eaa25f" strokeWidth=".8" filter="url(#model-bloom)">
           {[0,1,2,3].map(i => <ellipse key={i} cx="160" cy={151+i*3} rx={46+i*15} ry={8+i*3} opacity={.65-i*.12}/>)}
+          <circle cx="160" cy="164" r="2.5" fill="#fff0c2" stroke="none"/>
           <path d="M34 90h28m196 0h28M160 10v12" strokeDasharray="3 4"/>
         </g>
-        <g className="model-float" stroke="#ffc477" strokeWidth="1.3" strokeLinejoin="round">
+        <g className="model-float" stroke="#ffc477" strokeWidth="1.3" strokeLinejoin="round" filter="url(#model-bloom)">
           {model === "skills" && <>
             {[0,1,2].map(i => <g key={i} transform={`translate(0 ${-i*24})`}>
               <path d="m86 102 74-35 74 35-74 35Z" fill="url(#model-face)"/>
@@ -50,6 +67,7 @@ function HoloModel({ model }: { model: Model }) {
             {model === "updates" ? <path d="m139 65 45-10m-45 22 45-10m-45 22 45-10m-45 22 30-7"/> : <><path d="m139 65 44-10m-44 20 35-8m-35 19 42-9"/><circle cx="173" cy="100" r="7" fill="#ffad55"/></>}
           </>}
         </g>
+        <rect x="12" y="12" width="296" height="162" fill="url(#model-lines)" opacity=".45" pointerEvents="none"/>
       </svg>
     </div>
   );

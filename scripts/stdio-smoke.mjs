@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { fileURLToPath, URL } from "node:url";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 
 const cli = process.env.VERONICA_CLI ?? fileURLToPath(new URL("../dist/src/cli.js", import.meta.url));
 const transport = new StdioClientTransport({

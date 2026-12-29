@@ -9,3 +9,7 @@
 7. Phase 7 — TypeScript, lint, unit tests and local smoke tests pass. Production verification remains pending.
 
 Each phase requires verification before it is marked complete. Deployment requires access to the owner's Vercel project. The rulebook repository URL and branch are needed for live content verification.
+
+## Current state
+
+The server now uses `@modelcontextprotocol/server` and `@modelcontextprotocol/client` v2 with the `io.modelcontextprotocol/skills` extension, native `skill://` catalog, consolidated `app/styles/` CSS, and a single Next.js API surface under `app/api/`. See [architecture](ARCHITECTURE.md), [skills research](SKILLS-RESEARCH.md), [deployment status](DEPLOYMENT.md) and [release readiness](RELEASE-READINESS.md).

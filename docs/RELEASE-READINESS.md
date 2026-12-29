@@ -10,10 +10,10 @@ Run `npm pack` to produce the installable archive. A local installation can be m
 
 ## Verification status
 
-The official SDK client has been exercised over stdio and local HTTP. The owner reported a successful local OpenCode connection. The GitHub provider has fixture coverage. A live GitHub rulebook repository has yet to be verified.
+`@modelcontextprotocol/client` v2 and `SkillsClient` have been exercised over stdio and local HTTP, including `skills/list`, `skills/get`, digest-verified `resources/read`, and `resources/directory/read`. The owner reported a successful local OpenCode connection. The GitHub provider has fixture coverage. A live GitHub rulebook repository has yet to be verified.
 
 ## Production status
 
-The Vercel function entry points and configuration exist. No production deployment has been verified. Authentication and permissions remain pending, so the HTTP service is for local use and is not ready for public launch.
+The Next.js App Router serves `/api/mcp`, `/api/health`, `/llms.txt` and the public site at `https://veronica-lovat.vercel.app/`; `server.json` registers the hosted MCP endpoint. Authentication and per-user permissions remain pending. The proposed `veronica.js.org` domain and MCP Registry publication remain pending; see [domain and discovery](DOMAIN-AND-DISCOVERY.md).
 
 The health endpoint at `/api/health` reports the application identity. It does not verify GitHub availability or MCP client compatibility.

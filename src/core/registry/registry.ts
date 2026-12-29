@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import type { Logger } from "../logging/logger.js";
 import type { ModuleSummary, VeronicaModule } from "./types.js";
 

@@ -18,7 +18,7 @@ export default function SkillsPage() {
           </article>
         ))}
       </div>
-      <div className="callout"><p>Ask your connected agent to use <code>get_engineering_skill</code> with a skill ID above.</p><Link className="text-link" href="/connect"><Icon name="connect"/> Connection guide <Icon name="arrow-right"/></Link></div>
+      <div className="callout"><p>Agents with MCP skills support discover these at <code>skill://&lt;skill-id&gt;/SKILL.md</code>. Older clients can call <code>get_engineering_skill</code> with a skill ID above.</p><Link className="text-link" href="/connect"><Icon name="connect"/> Connection guide <Icon name="arrow-right"/></Link></div>
     </div>
   );
 }

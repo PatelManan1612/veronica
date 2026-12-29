@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { publicSiteUrl, repositoryUrl } from "../web/site";
 import { Icon } from "../web/components/icon";
-import "./globals.css";
-import "./hologram.css";
-import "./glass.css";
+import { Sparks } from "../web/components/sparks";
+import "./styles/globals.css";
+import "./styles/hologram.css";
+import "./styles/glass.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <Sparks />
         <a className="skip" href="#main">Skip to content</a>
         <header className="header">
           <div className="shell nav">

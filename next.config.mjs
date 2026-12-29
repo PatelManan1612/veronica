@@ -4,7 +4,7 @@ const config = {
   outputFileTracingIncludes: {
     '/api/mcp': ['./content/engineering-rulebook/**/*', './skills/**/*'],
   },
-  serverExternalPackages: ['@modelcontextprotocol/sdk'],
+  serverExternalPackages: ['@modelcontextprotocol/server', '@modelcontextprotocol/core'],
   webpack(config) {
     config.resolve.extensionAlias = { ".js": [".ts", ".tsx", ".js"] };
     return config;
