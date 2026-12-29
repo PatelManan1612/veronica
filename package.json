@@ -1,12 +1,13 @@
 {
   "name": "veronica",
   "version": "1.0.0",
-  "description": "A modular Model Context Protocol server for AI agents, starting with the Universal AI Engineering Rulebook.",
+  "description": "A modular TypeScript MCP server providing engineering rulebooks and reusable skills for AI agents.",
   "keywords": [
     "mcp",
     "model-context-protocol",
     "ai-agents",
     "engineering-rulebook",
+    "agent-skills",
     "typescript"
   ],
   "homepage": "https://veronica-lovat.vercel.app",
@@ -31,14 +32,18 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-content.mjs",
-    "prepack": "npm run build",
-    "start": "node dist/src/index.js",
-    "test:smoke": "npm run build && node scripts/smoke.mjs",
-    "test:stdio": "npm run build && node scripts/stdio-smoke.mjs",
+    "dev": "next dev --webpack",
+    "dev:server": "tsx watch src/index.ts",
+    "build": "npm run build:server && next build --webpack",
+    "build:server": "tsc -p tsconfig.build.json && node scripts/copy-content.mjs",
+    "prepack": "npm run build:server",
+    "start": "next start",
+    "start:server": "node dist/src/index.js",
+    "test:smoke": "npm run build:server && node scripts/smoke.mjs",
+    "test:stdio": "npm run build:server && node scripts/stdio-smoke.mjs",
+    "test:web": "npm run build && node scripts/web-smoke.mjs",
     "verify": "npm run check && npm run test:stdio && npm run test:smoke",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.next.json",
     "test": "vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -46,11 +51,16 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.0.0",
     "prettier": "^3.0.0",
     "tsx": "^4.0.0",

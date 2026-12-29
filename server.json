@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.patelmanan1612/veronica",
+  "title": "VERONICA",
+  "description": "Engineering rulebooks and reusable skills for AI agents.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/PatelManan1612/veronica",
+    "source": "github"
+  },
+  "websiteUrl": "https://veronica-lovat.vercel.app",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://veronica-lovat.vercel.app/api/mcp"
+    }
+  ]
+}
+

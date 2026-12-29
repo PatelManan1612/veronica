@@ -6,3 +6,6 @@ coverage/
 !.env.example
 .vercel/
 dist/
+.next/
+next-env.d.ts
+*.tsbuildinfo

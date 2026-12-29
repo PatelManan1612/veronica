@@ -1,0 +1,72 @@
+import { Icon, type IconName } from "./icon";
+
+type Model = "skills" | "connect" | "updates" | "article";
+const modelLabels: Record<Model, string> = {
+  skills: "SKILL MATRIX",
+  connect: "CONNECTION NODE",
+  updates: "RELEASE ARCHIVE",
+  article: "RELEASE RECORD",
+};
+const modelIcons: Record<Model, IconName> = {
+  skills: "skills", connect: "connect", updates: "updates", article: "document",
+};
+
+function HoloModel({ model }: { model: Model }) {
+  return (
+    <div className="page-hologram" aria-hidden="true">
+      <div className="model-label"><span>VERONICA</span><span>{modelLabels[model]}</span></div>
+      <svg viewBox="0 0 320 185" className="model-art" fill="none">
+        <defs>
+          <linearGradient id="model-face" x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#ffb46c" stopOpacity=".9"/><stop offset=".5" stopColor="#ae362b" stopOpacity=".65"/><stop offset="1" stopColor="#612332" stopOpacity=".8"/>
+          </linearGradient>
+          <radialGradient id="model-halo"><stop stopColor="#ff843a" stopOpacity=".35"/><stop offset="1" stopColor="#ff843a" stopOpacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="160" cy="88" rx="126" ry="82" fill="url(#model-halo)"/>
+        <g stroke="#eaa25f" strokeWidth=".8">
+          {[0,1,2,3].map(i => <ellipse key={i} cx="160" cy={151+i*3} rx={46+i*15} ry={8+i*3} opacity={.65-i*.12}/>)}
+          <path d="M34 90h28m196 0h28M160 10v12" strokeDasharray="3 4"/>
+        </g>
+        <g className="model-float" stroke="#ffc477" strokeWidth="1.3" strokeLinejoin="round">
+          {model === "skills" && <>
+            {[0,1,2].map(i => <g key={i} transform={`translate(0 ${-i*24})`}>
+              <path d="m86 102 74-35 74 35-74 35Z" fill="url(#model-face)"/>
+              <path d="m86 102 74 35 74-35v7l-74 35-74-35Z" fill="#67251f" stroke="#f28d4a"/>
+              <path d="m113 101 47-22 47 22-47 22Z" stroke="#ffdb8a" opacity=".7"/>
+            </g>)}
+          </>}
+          {model === "connect" && <>
+            <path d="m100 92 60-28 60 28-60 29Z" fill="#702b25"/>
+            <path d="m100 92 60 29 60-29v9l-60 29-60-29Z" fill="#431d22"/>
+            <path d="M112 72h96M112 72l48-25 48 25-48 25Z" stroke="#ffb15e"/>
+            {[104,216].map(x => <g key={x}><path d={`m${x} 49 18 10v22l-18 10-18-10V59Z`} fill="url(#model-face)"/><path d={`m${x-18} 59 18 10 18-10m-18 10v22`}/></g>)}
+            <path d="M122 67h76" stroke="#ffe4a0" strokeWidth="4" strokeDasharray="4 4"/>
+            <circle cx="160" cy="67" r="8" fill="#ffb45a"/>
+          </>}
+          {(model === "updates" || model === "article") && <>
+            <g transform="translate(12 8)" opacity=".65"><path d="m115 40 68-15 25 16v72l-68 16-25-17Z" fill="#6d2727"/></g>
+            <path d="m105 38 69-15 24 16v72l-69 16-24-17Z" fill="url(#model-face)"/>
+            <path d="m174 23 1 18 23-2M105 38l24 16v73" stroke="#ffd495"/>
+            {model === "updates" ? <path d="m139 65 45-10m-45 22 45-10m-45 22 45-10m-45 22 30-7"/> : <><path d="m139 65 44-10m-44 20 35-8m-35 19 42-9"/><circle cx="173" cy="100" r="7" fill="#ffad55"/></>}
+          </>}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+export function PageIntro({ model, eyebrow, title, children }: {
+  model: Model; eyebrow: string; title: string; children: React.ReactNode;
+}) {
+  return (
+    <section className="page-intro">
+      <div>
+        <div className="eyebrow"><Icon name={modelIcons[model]}/> {eyebrow}</div>
+        <h1>{title}</h1>
+        <p className="intro">{children}</p>
+      </div>
+      <HoloModel model={model}/>
+    </section>
+  );
+}
+

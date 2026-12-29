@@ -9,7 +9,7 @@ const server = spawn(process.execPath, ["dist/src/index.js"], {
   env: {
     ...process.env,
     PORT: port,
-    VERONICA_MODULES: "platform,engineering-rulebook",
+    VERONICA_MODULES: "platform,engineering-rulebook,engineering-skills",
     RULEBOOK_REPOSITORY: "",
   },
   stdio: ["ignore", "pipe", "pipe"],
@@ -67,6 +67,13 @@ try {
   assert.equal(guidance.isError, undefined);
   assert(JSON.stringify(guidance.content).includes("FRONTEND.md"));
   console.log("PASS rulebook retrieval and task guidance");
+  const skills = await client.callTool({ name: "list_engineering_skills", arguments: {} });
+  assert.equal(skills.isError, undefined);
+  assert(JSON.stringify(skills.content).includes("plan-engineering-work"));
+  const skill = await client.callTool({ name: "get_engineering_skill", arguments: { id: "design-tests" } });
+  assert.equal(skill.isError, undefined);
+  assert(JSON.stringify(skill.content).includes("design-tests"));
+  console.log("PASS engineering skill discovery and retrieval");
   const resources = await client.listResources();
   assert(
     resources.resources.some(

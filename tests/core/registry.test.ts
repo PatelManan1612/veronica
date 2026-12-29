@@ -34,7 +34,7 @@ describe("configuration", () => {
   it("loads defaults and configured modules", () => {
     expect(loadConfig({})).toEqual({
       port: 3000,
-      enabledModules: ["platform", "engineering-rulebook"],
+      enabledModules: ["platform", "engineering-rulebook", "engineering-skills"],
     });
     expect(
       loadConfig({ PORT: "4000", VERONICA_MODULES: "platform, example" }),

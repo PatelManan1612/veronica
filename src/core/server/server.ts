@@ -6,6 +6,7 @@ import type { VeronicaModule } from "../registry/types.js";
 import { platformModule } from "./platform.js";
 import { engineeringRulebookModule } from "../../modules/engineering-rulebook/index.js";
 import { platformIdentity } from "../config/identity.js";
+import { engineeringSkillsModule } from "../../modules/engineering-skills/index.js";
 
 let rulebookModule: VeronicaModule | undefined;
 
@@ -22,6 +23,7 @@ export function createServer(
     [
       platform,
       (rulebookModule ??= engineeringRulebookModule()),
+      engineeringSkillsModule(),
       ...(options.modules ?? []),
     ],
     options.enabledModules ?? loadConfig().enabledModules,

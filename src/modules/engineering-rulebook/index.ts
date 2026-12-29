@@ -1,4 +1,5 @@
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+import { contentRoot } from "../../core/content-root.js";
 import { z } from "zod";
 import type { VeronicaModule } from "../../core/registry/types.js";
 import { catalog } from "./catalog.js";
@@ -24,7 +25,7 @@ function createRulebookService(env: NodeJS.ProcessEnv) {
   }
   return new RulebookService(
     new LocalRulebookProvider(
-      fileURLToPath(new URL("../../../content/engineering-rulebook/", import.meta.url)),
+      resolve(contentRoot(import.meta.url), "content/engineering-rulebook"),
     ),
   );
 }

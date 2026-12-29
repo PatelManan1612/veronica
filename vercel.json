@@ -1,10 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public",
-  "functions": {
-    "api/mcp.ts": {
-      "maxDuration": 30,
-      "includeFiles": "content/engineering-rulebook/**"
-    }
-  }
+  "framework": "nextjs"
 }
