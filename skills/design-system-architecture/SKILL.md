@@ -1,4 +1,4 @@
-***
+---
 
 name: design-system-architecture
 description: "Designs, evaluates, and evolves software architecture, system boundaries, component responsibilities, data ownership, communication patterns, deployment structures, and architectural tradeoffs. Use for new system design, architecture reviews, ADRs, scalability and reliability planning, technology evaluations, or structural changes to existing systems."
