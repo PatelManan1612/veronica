@@ -67,6 +67,11 @@ export const catalog = [
     topics: "agent planning handoff workflow",
   },
   {
+    path: "rules/SKILL-RULE-BINDINGS.md",
+    category: "workflow",
+    topics: "skills bindings mapping plan-engineering-work design-user-interfaces build-frontend build-backend design-api-contracts model-data design-system-architecture design-tests analyze-performance prepare-delivery write-technical-docs",
+  },
+  {
     path: "templates/PROJECT.template.md",
     category: "template",
     topics: "project context template",

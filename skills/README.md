@@ -37,6 +37,10 @@ VERONICA serves this directory through the official [MCP Skills extension](https
 
 Older clients can still use the `list_engineering_skills` and `get_engineering_skill` tools, or the `veronica://skills/index` and `veronica://skills/<skill-id>` resources. Install the directory locally in the client when native filesystem skills are needed.
 
+## Rulebook bindings
+
+Every `SKILL.md` has a `Required rules` section listing the exact files in `content/engineering-rulebook/` that constrain its workflow. The complete 11-skill mapping is defined by `rules/SKILL-RULE-BINDINGS.md` in the rulebook and `src/modules/engineering-skills/rule-bindings.ts` in code; `get_engineering_skill` also returns the bound paths as `rules`. Load those rules with `get_rule` (or `get_master_rules` for `MASTER.md`) before executing the skill.
+
 ## Maintenance
 
-Keep the directory and frontmatter `name` identical, use only lowercase letters, digits and single inner hyphens, and keep `description` between 20 and 1024 characters describing both what the skill does and when to use it. Add `scripts/`, `references/`, or `assets/` beside `SKILL.md` and reference them with relative paths one level deep. Update `src/modules/engineering-skills/catalog.ts` and `web/content.ts` when adding or removing a skill, then run `npm test`, `npm run test:stdio` and `npm run test:smoke`. `loadSkills(..., { strict: true })` rejects invalid skills at startup.
+Keep the directory and frontmatter `name` identical, use only lowercase letters, digits and single inner hyphens, and keep `description` between 20 and 1024 characters describing both what the skill does and when to use it. Add `scripts/`, `references/`, or `assets/` beside `SKILL.md` and reference them with relative paths one level deep. When adding or removing a skill, update `src/modules/engineering-skills/catalog.ts`, `src/modules/engineering-skills/rule-bindings.ts`, `content/engineering-rulebook/rules/SKILL-RULE-BINDINGS.md`, and `web/content.ts`, then run `npm test`, `npm run test:stdio` and `npm run test:smoke`. `loadSkills(..., { strict: true })` rejects invalid skills at startup.

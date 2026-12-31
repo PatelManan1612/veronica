@@ -57,7 +57,7 @@ Set `VERONICA_MODULES` to a comma-separated list of module IDs. The default is `
 
 ## Engineering skills
 
-The [skills library](skills/README.md) contains independently installable Agent Skills following the [Agent Skills specification](https://agentskills.io/specification). Native MCP clients load them at `skill://<skill-id>/SKILL.md`; older clients can use `list_engineering_skills`, `get_engineering_skill` and the `veronica://skills/index` resource. See the [research and evaluation notes](docs/SKILLS-RESEARCH.md) for the provider comparison, sources and validation approach.
+The [skills library](skills/README.md) contains 11 independently installable Agent Skills following the [Agent Skills specification](https://agentskills.io/specification). Native MCP clients load them at `skill://<skill-id>/SKILL.md`; older clients can use `list_engineering_skills`, `get_engineering_skill` and the `veronica://skills/index` resource. Each skill declares its `Required rules` from `content/engineering-rulebook/` in `rules/SKILL-RULE-BINDINGS.md`, so agents load the matching rulebook constraints (`get_rule`, `get_master_rules`, `get_task_guidance`) before running the workflow. See the [research and evaluation notes](docs/SKILLS-RESEARCH.md) for the provider comparison, sources and validation approach.
 
 ## Verification
 

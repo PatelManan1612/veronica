@@ -4,6 +4,7 @@ import { contentRoot } from "../../core/content-root.js";
 import { z } from "zod";
 import type { VeronicaModule } from "../../core/registry/types.js";
 import { skillIds, type SkillId } from "./catalog.js";
+import { skillRuleBindings } from "./rule-bindings.js";
 
 const root = resolve(contentRoot(import.meta.url), "skills");
 const readSkillFile = (id: SkillId, example = false) =>
@@ -37,6 +38,7 @@ function describeSkill(id: SkillId, markdown: string) {
   return {
     id,
     description,
+    rules: skillRuleBindings[id],
     uri: `veronica://skills/${id}`,
     skillUri: `skill://${id}/SKILL.md`,
   };

@@ -2,6 +2,8 @@ import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { skillIds } from "../../src/modules/engineering-skills/catalog.js";
+import { skillRuleBindings } from "../../src/modules/engineering-skills/rule-bindings.js";
+import { catalog } from "../../src/modules/engineering-rulebook/catalog.js";
 
 describe("engineering skills", () => {
   it("ships a matching skill and example for each catalog entry", async () => {
@@ -33,6 +35,25 @@ describe("engineering skills", () => {
       expect(markdown.split(/\r?\n/).length).toBeLessThan(500);
       expect(markdown).toContain("references/example.md");
       expect((await readFile(resolve(root, id, "references/example.md"), "utf8")).length).toBeGreaterThan(0);
+      const boundRules = skillRuleBindings[id];
+      expect(boundRules.length).toBeGreaterThan(0);
+      expect(boundRules).toContain("MASTER.md");
+      for (const path of boundRules) {
+        expect(catalog.some((entry) => entry.path === path)).toBe(true);
+        expect(markdown).toContain(`\`${path}\``);
+        expect((await readFile(resolve("content/engineering-rulebook", path), "utf8")).length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("binds every skill in the rulebook mapping rule", async () => {
+    const mapping = await readFile(
+      resolve("content/engineering-rulebook/rules/SKILL-RULE-BINDINGS.md"),
+      "utf8",
+    );
+    expect(catalog.some((entry) => entry.path === "rules/SKILL-RULE-BINDINGS.md")).toBe(true);
+    for (const id of skillIds) {
+      expect(mapping).toContain(`\`${id}\``);
     }
   });
 });

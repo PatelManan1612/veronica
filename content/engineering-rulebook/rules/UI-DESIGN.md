@@ -1,183 +1,359 @@
-# UI-DESIGN — Visual Interface and Interaction Rules
+# UI-DESIGN — User Interface Design Rules
 
-**Version:** 1.1 (reviewed)
+**Scope:** User research context, task flows, information architecture, visual hierarchy, layout, interaction design, responsive and adaptive behavior, accessibility, design systems, content design, and design handoff.
 
-**Scope:** Visual design, layout, typography, styling, responsive behavior, interaction feedback, motion, and the minimal frontend logic needed to support requested UI behavior.
+These rules define the standards for designing, evaluating, and improving user interfaces across web applications, mobile applications, desktop software, embedded interfaces, and other interactive products.
 
-## Adapt to the project stage
+---
 
-- For a new interface, identify users, primary tasks, and content hierarchy. Establish a small set of visual tokens and design the first responsive flow, including empty and error states.
-- For an existing interface, inspect the current screens and tokens. Extend the visual language and check the changed flow at relevant viewport sizes.
+## 1. User, Context, and Task Clarity
 
-## 1. Inspect the visual system first
+- Identify the primary user, their goal, and the context in which the interface will be used.
+- Understand the user's expected outcome before deciding how a screen should look.
+- Design around user tasks and workflows rather than individual isolated screens.
+- Make the primary action obvious and reduce competing visual emphasis.
+- Use familiar interaction patterns unless there is a clear usability benefit to introducing a new one.
+- Use clear, concise, and user-oriented language.
+- Avoid exposing internal implementation terminology, database concepts, or technical jargon unless users need them.
+- Consider user experience across first-time, returning, experienced, and error-recovery scenarios.
+- Account for relevant constraints such as device capabilities, connectivity, permissions, localization, and user environment.
+- Do not assume every user has the same technical ability, device, input method, or accessibility needs.
 
-- Inspect existing screens, components, stylesheets, theme files, design tokens, assets, and responsive breakpoints before designing.
-- Reuse the existing color palette, typography, spacing scale, radii, shadows, icon set, and component library.
-- Do not introduce new colors, fonts, icon libraries, gradients, shadows, or design patterns unless the existing system cannot satisfy the requirement.
-- When extending a product, make the new UI look like it belongs to the same product.
-- Do not replace a functioning design system with a new one for a small task.
+**Project-stage adaptation:**
 
-## 2. Alignment and layout
+- **New products:** Establish foundational design tokens, navigation patterns, core components, and interaction conventions.
+- **Existing products:** Inspect and extend the current design system before introducing new patterns.
+- **Prototypes:** Match fidelity to the purpose of the prototype, but do not misrepresent critical interaction behavior.
+- **Legacy products:** Improve usability incrementally while preserving necessary compatibility and established workflows.
 
-- Align related elements to a small, consistent set of layout edges. Prefer a clear shared left edge, right edge, and baseline/grid rather than arbitrary offsets.
-- Use a consistent spacing scale. Avoid one-off margin and padding values unless there is a clear visual reason.
-- Establish a predictable page container, content width, grid, and responsive gutters.
-- Align labels, inputs, headings, cards, icons, and actions consistently.
-- Use whitespace intentionally to show grouping and hierarchy.
-- Keep related controls visually close; separate unrelated groups.
-- Avoid cramped layouts and excessive empty space.
-- Do not use absolute positioning to solve a layout problem that should be solved with normal flow, grid, or flex layout.
-- Prevent content from being clipped by fixed heights. Let content grow where appropriate.
-- Use consistent card heights only when it improves scanning and does not truncate important content.
-- Do not create horizontal page scrolling at supported viewport widths. Fix the source of overflow rather than hiding it with `overflow-x: hidden` when that would conceal broken content.
-- Test long labels, large numbers, localization, zoom, and narrow screens.
+## 2. User Flows and Information Architecture
 
-## 3. Page identity and visual completeness
+- Map the complete task flow, including entry points, intermediate decisions, completion, failure, and recovery.
+- Group related information according to user expectations.
+- Organize navigation around meaningful user tasks and content categories.
+- Keep navigation terminology consistent across the product.
+- Make the current location and available next actions understandable.
+- Minimize unnecessary steps without removing important confirmation or safety controls.
+- Use progressive disclosure for advanced or infrequently used information.
+- Preserve context when users move between related screens.
+- Avoid dead ends; provide a meaningful next action, back path, or recovery option.
+- Account for empty, unavailable, restricted, and partially completed workflows.
 
-- Give every meaningful page or major view a clear title that describes its purpose.
-- When the product uses page previews, dashboards, navigation thumbnails, or content cards, provide a relevant preview image or visual thumbnail. Do not add decorative preview pictures to forms, utility screens, or views where they add no user value.
-- Use meaningful page headings and a logical heading hierarchy.
-- Every screen should have a deliberate composition: clear primary action, supporting content, and visible hierarchy.
-- Avoid placeholder icons, unrelated stock imagery, empty decorative panels, and generic filler content.
-- Use images that match the content and maintain consistent aspect ratios, cropping, and focal points.
-- Provide meaningful alternative text for informative images; mark purely decorative images appropriately.
+## 3. Visual Hierarchy and Layout
 
-## 4. Typography and readability
+- Establish a clear visual hierarchy between page titles, section headings, primary content, actions, and supporting information.
+- Use consistent alignment, spacing, grouping, and layout principles.
+- Apply a deliberate spacing scale rather than arbitrary values.
+- Maintain readable typography, appropriate line lengths, and sufficient separation between content groups.
+- Use color to communicate meaning and hierarchy, not as the only indicator of state.
+- Apply contrast, size, weight, and placement consistently.
+- Avoid unnecessary decoration, excessive borders, redundant cards, and competing visual emphasis.
+- Prioritize important information over secondary metadata.
+- Use whitespace to improve comprehension without wasting valuable screen space.
+- Ensure visual density is appropriate to the product and user task.
+- Use consistent iconography and do not rely on ambiguous icons for critical actions without labels or accessible names.
 
-- Use the existing type scale and font families.
-- Establish clear hierarchy among page title, section title, body, helper text, labels, metadata, and captions.
-- Keep line lengths comfortable for reading.
-- Use adequate line height and spacing.
-- Never place text on a background where contrast makes it difficult to read.
-- Check text contrast in every theme and every component state, including hover, focus, disabled, selected, error, and overlay states.
-- Do not communicate meaning using color alone.
-- Avoid excessively small text for important information.
-- Buttons should keep their labels on one line by default. Use non-wrapping text and enough horizontal space; if space is limited, redesign the button, shorten the label without losing meaning, or allow a deliberate responsive layout. Do not clip the label.
-- Prevent awkward wrapping in navigation items, chips, badges, tabs, and compact controls. Allow normal wrapping in paragraphs and long-form content.
-- Ensure text remains readable at browser zoom and system text scaling.
+## 4. Design Tokens and Visual Consistency
 
-## 5. Color, gradients, and surfaces
+Use an established design system whenever one exists.
 
-- Reuse existing semantic color tokens before creating new values.
-- Define colors by role where possible: primary, secondary, surface, text, muted, border, success, warning, danger, and focus.
-- Check foreground/background contrast for every combination.
-- Use gradients subtly. Avoid harsh color stops, visible banding, abrupt transitions, or gradients that reduce readability.
-- Blend overlapping gradients and surfaces intentionally so they do not create accidental hard seams.
-- If two translucent visual layers overlap, make the combined result look intentional. Adjust opacity, blending, blur, or boundaries so the overlap does not produce a dirty seam or distracting patch.
-- Use shadows that harmonize with the surface or accent color when a colored shadow is part of the visual language. Keep shadows subtle and do not use colored shadows by default.
-- Keep borders, shadows, radii, and elevation consistent across similar components.
-- Do not use color as the only indicator of focus, error, status, or selection.
+A design system may define:
 
-## 6. Interaction states
+- Color palettes and semantic color roles.
+- Typography families, scales, weights, and line heights.
+- Spacing and sizing scales.
+- Border widths, radii, and elevation.
+- Breakpoints and responsive layout rules.
+- Component variants and interaction states.
+- Motion and animation conventions.
+- Iconography and illustration styles.
 
-Every interactive element must have clear and visually distinguishable states:
-- Default
-- Hover (where hover exists)
-- Focus-visible
-- Active/pressed
-- Selected
-- Disabled
-- Loading/busy
-- Success/error where relevant
+Rules:
 
-- Never remove the keyboard focus outline without providing an equally visible replacement.
-- Use `:focus-visible` or the platform's equivalent to provide clear keyboard focus.
-- Ensure focus indicators are not clipped, obscured, or hidden behind sticky elements.
-- Make clickable targets large enough and spaced well enough for the target platform.
-- Do not make static text or decorative elements look interactive.
-- Do not use hover as the only way to reveal essential actions or information.
-- Make disabled states distinguishable but still readable.
-- Show clear feedback after an action; do not leave users wondering whether a click worked.
-- Prevent double submission where duplicate actions could cause problems.
+- Reuse existing tokens before introducing new values.
+- Prefer semantic tokens such as `text-primary`, `surface-danger`, and `border-subtle` over scattered hardcoded values.
+- Avoid creating near-duplicate tokens for the same visual purpose.
+- Define light, dark, high-contrast, or other supported themes consistently.
+- Ensure components behave consistently across screens.
+- Document intentional exceptions.
+- Do not introduce a new visual language without considering the impact on the existing product.
 
-## 7. Motion and transitions
+## 5. Interaction Design and Component States
 
-- Motion should clarify cause and effect, hierarchy, continuity, or state change. Do not animate merely for decoration.
-- Use smooth, consistent transitions. Avoid choppy, abrupt, or inconsistent motion.
-- Prefer animating opacity and transforms over properties that trigger repeated layout or expensive painting, when appropriate.
-- Use consistent duration and easing tokens. Small feedback transitions should feel quick; larger transitions may take longer but must not delay the task.
-- Avoid animations that cause layout jumps, flicker, content reflow, or accidental scroll movement.
-- Keep page transitions predictable. Preserve visual continuity and avoid sudden jumps when navigating or updating content.
-- Reserve space for content that loads asynchronously to reduce layout shift.
-- Avoid animating large areas, complex filters, or expensive effects without measuring the impact.
-- Respect `prefers-reduced-motion` and equivalent platform settings. Provide a reduced-motion alternative.
-- Never make essential information depend on completing an animation.
-- Avoid infinite motion unless it communicates an ongoing state and can be paused or reduced.
+Design all states relevant to each interactive component.
 
-## 8. Responsive behavior
+**Core interaction states:**
 
-- Design for the actual supported viewport range, not only the developer's monitor.
-- Use fluid layouts and sensible breakpoints; do not simply shrink desktop content.
-- Ensure navigation, forms, tables, dialogs, cards, and actions remain usable on small screens.
-- Avoid horizontal overflow. For genuinely wide data such as tables, use an intentional contained scrolling region or an alternate mobile presentation rather than page-level sideways scrolling.
-- Ensure sticky headers, footers, drawers, and modals do not cover important content or focus.
-- Test portrait/landscape and touch behavior where relevant.
-- Do not assume hover, a mouse, or a large viewport.
+- Default.
+- Hover, where supported.
+- Focus.
+- Active or pressed.
+- Selected.
+- Disabled.
+- Read-only, where applicable.
 
-## 9. Forms and data presentation
+**System and content states:**
 
-- Associate labels with inputs. Do not rely on placeholder text as the only label.
-- Place validation messages near the relevant field and explain how to fix the issue.
-- Preserve entered values when validation fails unless there is a security reason not to.
-- Make required and optional fields clear.
-- Use consistent formatting for dates, currencies, percentages, units, and numbers.
-- Tables need readable headings, alignment, responsive handling, and clear empty/loading/error states.
-- Use skeletons only when they reflect the eventual content layout; avoid shimmer overload.
-- Empty states should explain what is missing and provide a relevant next action when possible.
+- Loading.
+- Skeleton or progress.
+- Empty.
+- Partial data.
+- Success.
+- Warning.
+- Error.
+- Offline.
+- Unauthorized or restricted.
+- Degraded service.
+- Expired or unavailable content.
 
-## 10. Accessibility baseline
+For every important state, specify:
 
-- Follow WCAG 2.2 AA as the baseline where applicable; verify the actual criterion rather than claiming blanket compliance.
-- Use semantic elements and native controls before custom widgets.
-- Ensure all functionality is keyboard-operable.
-- Maintain visible focus and logical focus order.
-- Provide accessible names for controls and meaningful labels for form fields.
-- Support screen readers with correct roles, states, and announcements for dynamic updates.
-- Maintain sufficient contrast for text and essential non-text UI.
-- Do not trap keyboard focus except within correctly implemented modal/dialog patterns.
-- Ensure dialogs return focus to the invoking control when closed.
-- Respect reduced motion, zoom, text scaling, and reflow.
-- Test with keyboard-only navigation and at least one assistive-technology workflow when practical.
+- What triggers the state.
+- What the user sees.
+- Which actions remain available.
+- Whether the state is temporary or persistent.
+- How the user can recover or continue.
+- Whether assistive technology must be notified.
 
-## 11. Visual QA checklist
+Do not represent an unavailable action as active. Do not use a loading indicator without a meaningful explanation when the operation takes a noticeable amount of time.
 
-Before declaring UI work complete:
-- [ ] Existing design system reused.
-- [ ] Main alignment edges and spacing are consistent.
-- [ ] Page/view has a meaningful title.
-- [ ] Preview imagery used only where it adds value.
-- [ ] No unintended horizontal page scrolling.
-- [ ] No clipped, overlapping, or hidden content.
-- [ ] Buttons and compact controls have deliberate wrapping behavior.
-- [ ] Contrast checked across colors and states.
-- [ ] Keyboard focus remains visible.
-- [ ] Hover, focus, pressed, disabled, loading and error states reviewed.
-- [ ] Motion is smooth, purposeful, and reduced-motion aware.
-- [ ] No unexpected layout shift or page jump.
-- [ ] Responsive layouts checked at representative sizes.
-- [ ] Images have appropriate alt treatment.
-- [ ] Actual rendered UI inspected, not just source code.
+## 6. Forms and User Input
 
-## 12. UI-only boundary
+- Give every input a visible or programmatically available label.
+- Indicate required and optional fields consistently.
+- Use appropriate input types, autocomplete behavior, and input modes.
+- Provide examples or helper text when the expected format is not obvious.
+- Validate input at appropriate points without interrupting users unnecessarily.
+- Place validation messages near the relevant fields.
+- Provide a form-level summary when multiple errors make it useful.
+- Preserve user input when validation or server submission fails.
+- Clearly distinguish validation errors from system or network errors.
+- Do not rely exclusively on placeholders as labels.
+- Avoid asking for information that is already available or unnecessary.
+- Use sensible defaults only when they are safe and predictable.
+- Prevent accidental duplicate submissions when an operation is in progress.
+- Make submission, cancellation, and recovery behavior explicit.
+- For sensitive or destructive operations, communicate the consequence before confirmation.
 
-A UI-only task does not mean frontend logic is strictly off-limits. The agent may change frontend logic when it is genuinely required to achieve the requested UI behavior.
+## 7. Feedback and System Communication
 
-Allowed, when directly relevant:
-- Conditional rendering and component state handling.
-- Responsive behavior and interaction/event handling.
-- Form validation presentation and UI-related validation behavior.
-- Loading, empty, and error-state handling.
-- Navigation behavior directly associated with the requested interface.
-- Data formatting and presentation logic.
-- Small adjustments to existing frontend component structure.
+- Keep users informed about the result of their actions.
+- Provide immediate feedback for interactions where appropriate.
+- Use notifications, inline messages, progress indicators, and status messages according to their importance.
+- Distinguish informational, success, warning, and error feedback.
+- Use actionable error messages that explain what happened and what the user can do next.
+- Avoid exposing internal stack traces, database errors, infrastructure details, or secrets.
+- Show progress for operations that take noticeable time.
+- Communicate whether an action is complete, pending, failed, or still processing.
+- Provide retry options when retrying is safe.
+- Provide undo or recovery mechanisms where practical.
+- Avoid excessive notifications that interrupt the primary task.
 
-Boundaries:
-- Keep logic changes directly related to the requested UI task and make the smallest change that works.
-- Reuse the existing state-management approach, data flow, and application patterns.
-- Do not refactor unrelated frontend functionality.
-- Do not change business rules, API contracts, database schemas, authentication, or backend behavior unless explicitly requested or technically unavoidable.
-- Do not replace real application data with hardcoded or mock data to make a screen look complete. Use placeholders only when permitted and clearly identify them.
-- Do not silently introduce behavior changes beyond the requested scope.
-- If the requirement depends on changes outside the frontend presentation layer, explain the dependency and proposed change before proceeding.
+## 8. Responsive and Adaptive Design
 
-The goal is to make the UI work correctly, not merely look correct, while keeping implementation changes focused, minimal, and consistent with the existing architecture.
+- Design for the smallest supported viewport or establish equivalent small-screen usability.
+- Define layout behavior across supported breakpoints.
+- Reflow content instead of merely shrinking desktop layouts.
+- Adapt navigation, tables, charts, dialogs, sidebars, and forms to available space.
+- Preserve important content and actions on small screens.
+- Avoid horizontal scrolling unless it is an intentional and understandable interaction.
+- Provide clear affordances for horizontally scrollable content.
+- Ensure layouts remain usable with increased text size and browser zoom.
+- Avoid fixed dimensions that cause content clipping or overflow.
+- Account for safe areas, notches, virtual keyboards, and platform-specific system UI where applicable.
+- Consider portrait and landscape orientations where relevant.
+- Verify pointer, touch, keyboard, stylus, and other supported input methods.
+- Do not assume that responsive behavior is identical across web, native mobile, and desktop applications.
+
+## 9. Accessibility Standards
+
+Design toward WCAG 2.2 Level AA intent for applicable web interfaces and follow the relevant accessibility standards and platform guidance for other environments.
+
+**Perceivable:**
+
+- Provide meaningful text alternatives for informative images.
+- Mark decorative images appropriately.
+- Maintain sufficient text and non-text contrast.
+- Do not communicate information through color alone.
+- Support text resizing and reflow.
+- Provide captions or alternatives for relevant audio and video content.
+
+**Operable:**
+
+- Ensure all functionality is available through supported input methods.
+- Provide visible and predictable focus indicators.
+- Maintain logical focus order.
+- Avoid keyboard traps.
+- Provide appropriate target sizes and spacing.
+- Avoid interactions that require precise pointer movement when an accessible alternative is needed.
+- Respect reduced-motion preferences.
+
+**Understandable:**
+
+- Use clear labels, instructions, and consistent navigation.
+- Identify input errors and explain how to correct them.
+- Avoid unexpected context changes.
+- Keep interaction patterns predictable.
+
+**Robust:**
+
+- Use semantic controls and structures.
+- Provide appropriate accessible names, roles, states, and values.
+- Ensure compatibility with assistive technologies.
+- Use live announcements for important dynamic updates where appropriate.
+- Avoid unnecessary custom interaction patterns when native semantic controls are sufficient.
+
+Accessibility must be considered during design, not added only during final verification.
+
+## 10. Motion and Animation
+
+- Use motion to communicate state changes, relationships, hierarchy, or continuity.
+- Avoid animation that delays task completion without a meaningful benefit.
+- Keep transitions consistent and purposeful.
+- Respect reduced-motion preferences and platform settings.
+- Avoid flashing or rapidly changing content that may cause discomfort.
+- Ensure animations do not obscure important information.
+- Provide understandable alternatives when motion communicates essential information.
+- Consider performance on lower-powered devices.
+
+## 11. Content and Localization
+
+- Use concise, descriptive, and consistent interface copy.
+- Use action-oriented labels for buttons and links.
+- Avoid ambiguous labels such as "Submit" when a more specific action is possible.
+- Design layouts for text expansion and different writing systems.
+- Support localization of dates, times, numbers, currencies, and units.
+- Avoid assuming all languages have the same text direction.
+- Account for right-to-left layouts where applicable.
+- Avoid embedding essential text in images.
+- Test realistic content lengths, including unusually long names and values.
+- Ensure truncation does not hide essential information.
+- Provide suitable fallback content for missing or unavailable values.
+
+## 12. Data-Dense Interfaces
+
+For tables, dashboards, reports, and administrative interfaces:
+
+- Prioritize the information users need to make decisions.
+- Group related values and distinguish primary metrics from supporting metadata.
+- Keep column labels, units, and formatting consistent.
+- Make sorting, filtering, and pagination understandable.
+- Preserve relevant filter and navigation context where appropriate.
+- Distinguish missing, zero, unavailable, and not-applicable values.
+- Use charts only when they communicate information more clearly than simpler alternatives.
+- Provide textual summaries or accessible alternatives for important visualizations.
+- Ensure data tables remain usable on smaller screens.
+- Avoid excessive visual density and unnecessary decorative elements.
+
+## 13. Destructive and High-Impact Actions
+
+- Make destructive actions visually and textually distinguishable.
+- Explain the consequence of irreversible actions.
+- Require confirmation when the risk of accidental execution warrants it.
+- Avoid unnecessary confirmation dialogs for reversible, low-impact actions.
+- Provide undo when technically and operationally feasible.
+- Explain permission or ownership consequences before important changes.
+- Prevent accidental double execution.
+- Communicate the final outcome clearly.
+- Consider the user's ability to recover from mistakes.
+
+## 14. Design-System and Component Reuse
+
+- Inspect existing components and tokens before creating new ones.
+- Reuse established patterns where they meet the requirement.
+- Create new components when they represent reusable behavior or a meaningful visual pattern.
+- Use consistent component names, variants, and property conventions.
+- Avoid components with excessive unrelated responsibilities.
+- Define component behavior independently of a single screen where practical.
+- Document component states, responsive behavior, accessibility requirements, and content constraints.
+- Keep design-system changes compatible with existing consumers.
+- Identify whether a proposed change belongs in a shared component or a local composition.
+- Avoid duplicating existing design-system functionality.
+
+## 15. Platform and Technology Adaptation
+
+UI design principles apply across technology stacks, but implementation constraints differ.
+
+Consider the actual project environment:
+
+- Web: HTML semantics, CSS layout, browser behavior, responsive breakpoints, and assistive technology.
+- React, Vue, Angular, Svelte, and other frontend frameworks: component composition, state, routing, and framework conventions.
+- Flutter and React Native: widget/component behavior, platform conventions, navigation, and device capabilities.
+- Native Android: Material guidance, Android accessibility, system navigation, and device variation.
+- Native iOS: Apple Human Interface Guidelines, VoiceOver, Dynamic Type, and platform controls.
+- Desktop applications: window resizing, keyboard shortcuts, menus, and platform conventions.
+- Design tools: component libraries, variants, variables, constraints, prototypes, and handoff specifications.
+- Embedded and specialized interfaces: hardware constraints, environmental conditions, input limitations, and safety requirements.
+
+Do not force web-specific implementation patterns onto native platforms or vice versa.
+
+## 16. Design Handoff and Documentation
+
+A design handoff must be specific enough for implementation and verification.
+
+Include relevant details:
+
+- User flow and screen purpose.
+- Information hierarchy.
+- Layout and spacing specifications.
+- Typography and visual tokens.
+- Component names and variants.
+- Responsive and adaptive behavior.
+- Interaction triggers and outcomes.
+- Loading, empty, error, and success states.
+- Validation and recovery behavior.
+- Accessibility requirements.
+- Content and localization rules.
+- Relevant assets and icon references.
+- Open questions and unresolved decisions.
+
+Avoid vague specifications such as "make it responsive" or "use proper spacing" without explaining expected behavior.
+
+## 17. Verification and Review
+
+Before approving a design:
+
+- Walk through the primary user journey.
+- Review important alternative and failure paths.
+- Validate hierarchy, alignment, spacing, and typography.
+- Inspect realistic content and edge cases.
+- Check supported screen sizes and zoom levels.
+- Verify keyboard and focus behavior.
+- Review accessibility semantics and contrast.
+- Run automated accessibility checks where applicable.
+- Perform manual keyboard and screen-reader checks for critical workflows.
+- Review reduced-motion behavior.
+- Confirm consistency with existing design-system patterns.
+- Confirm that the handoff can be implemented and tested.
+- Record unresolved usability, accessibility, and technical risks.
+
+Automated accessibility tools are useful but do not replace manual evaluation.
+
+## 18. Design Review and Decision-Making
+
+When comparing interface alternatives:
+
+- Evaluate how effectively each option supports the primary user task.
+- Consider usability, accessibility, consistency, responsiveness, and implementation cost.
+- Prefer the simplest solution that satisfies the requirements.
+- Identify trade-offs explicitly.
+- Do not prioritize visual novelty over usability.
+- Validate uncertain assumptions through prototypes, user feedback, or usability testing where practical.
+- Document significant design decisions and intentional deviations.
+
+## Final UI Design Checklist
+
+- [ ] Primary user, task, and context are understood.
+- [ ] Main user flow and recovery paths are defined.
+- [ ] Information hierarchy and primary actions are clear.
+- [ ] Layout, spacing, typography, and visual tokens are consistent.
+- [ ] Existing components and design-system patterns are reused appropriately.
+- [ ] Relevant interaction and system states are specified.
+- [ ] Forms, validation, feedback, and destructive actions are understandable.
+- [ ] Responsive and adaptive behavior is defined.
+- [ ] Accessibility requirements are addressed.
+- [ ] Keyboard, focus, touch, and assistive technology behavior are considered.
+- [ ] Motion and reduced-motion behavior are appropriate.
+- [ ] Realistic content, localization, and edge cases are considered.
+- [ ] Handoff specifications are implementable and testable.
+- [ ] Design verification and unresolved risks are documented.

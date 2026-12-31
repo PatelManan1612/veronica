@@ -20,6 +20,10 @@ The [OpenCode guide](https://opencode.ai/docs/skills/), [Claude Code guide](http
 
 Limits followed from the extension: at most 100 skills and 512 KiB in the listing, 512 files and 16 MiB per skill, and `SKILL.md` below 1 MiB with under 32 KiB of frontmatter. `SkillsClient` in `@modelcontextprotocol/client/ext/skills` is used by smoke checks to verify `skills/list`, `skills/get`, `resources/read`, and `resources/directory/read` against the published digests and frontmatter.
 
+## Linking skills to the Engineering Rulebook
+
+All 11 skills are bound to specific rulebook files in `content/engineering-rulebook/` — `MASTER.md` plus the relevant `rules/*.md` specialists. The mapping lives in three synchronized places: `content/engineering-rulebook/rules/SKILL-RULE-BINDINGS.md` (the governing rule), `src/modules/engineering-skills/rule-bindings.ts` (the code source returned by `list_engineering_skills` / `get_engineering_skill`), and the `Required rules` section of each `skills/<id>/SKILL.md`. This gives the rulebook a concrete role: skills supply the workflow, bound rules supply the constraints, and the agent loads both before acting. `get_task_guidance` also surfaces `rules/SKILL-RULE-BINDINGS.md` for any skill name because its catalog topics include all 11 IDs.
+
 ## Domain references
 
 The examples link to source material for their workflows.

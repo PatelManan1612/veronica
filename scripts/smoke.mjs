@@ -66,14 +66,23 @@ try {
   });
   assert.equal(guidance.isError, undefined);
   assert(JSON.stringify(guidance.content).includes("FRONTEND.md"));
+  const skillGuidance = await client.callTool({
+    name: "get_task_guidance",
+    arguments: { task: "design-tests" },
+  });
+  assert.equal(skillGuidance.isError, undefined);
+  assert(JSON.stringify(skillGuidance.content).includes("SKILL-RULE-BINDINGS.md"));
   console.log("PASS rulebook retrieval and task guidance");
   const skills = await client.callTool({ name: "list_engineering_skills", arguments: {} });
   assert.equal(skills.isError, undefined);
   assert(JSON.stringify(skills.content).includes("plan-engineering-work"));
   const skill = await client.callTool({ name: "get_engineering_skill", arguments: { id: "design-tests" } });
   assert.equal(skill.isError, undefined);
-  assert(JSON.stringify(skill.content).includes("design-tests"));
-  console.log("PASS engineering skill discovery and retrieval");
+  const skillPayload = JSON.parse(skill.content[0].text);
+  assert.equal(skillPayload.id, "design-tests");
+  assert.deepEqual(skillPayload.rules, ["MASTER.md", "rules/TESTING.md", "rules/AI-AGENT-WORKFLOW.md"]);
+  assert(skillPayload.markdown.includes("Required rules"));
+  console.log("PASS engineering skill discovery, retrieval and rulebook bindings");
   const skillClient = new SkillsClient(client);
   assert.equal(skillClient.supported, true);
   assert.equal(skillClient.directoryRead, true);

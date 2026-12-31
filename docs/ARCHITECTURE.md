@@ -42,7 +42,11 @@ Three entry points share one server factory, `createServer()` in `src/core/serve
 - `resources/read` for `skill://<id>/SKILL.md` and every supporting file
 - `resources/directory/read` for skill directories and subdirectories
 
-Legacy tools and `veronica://` resources remain for clients that cannot load MCP skills natively. See [skills research](SKILLS-RESEARCH.md) for the provider comparison and authoring contract.
+Legacy tools and `veronica://` resources remain for clients that cannot load MCP skills natively.
+
+## Rulebook and skill bindings
+
+Skills define procedures; rulebook files define constraints. Each `skills/<id>/SKILL.md` has a `Required rules` section, `src/modules/engineering-skills/rule-bindings.ts` holds the canonical 11-skill mapping, and `content/engineering-rulebook/rules/SKILL-RULE-BINDINGS.md` publishes the same mapping as an enforceable rulebook file (allowlisted in `src/modules/engineering-rulebook/catalog.ts`, so `search_rules` and `get_task_guidance` find it for any skill name). `get_engineering_skill` returns bound paths in `rules`; agents load them via `get_rule` or `get_master_rules` before executing the workflow. Tests verify the mapping in both directions. See [skills research](SKILLS-RESEARCH.md) for the provider comparison and authoring contract.
 
 ## Deployment and compatibility
 
