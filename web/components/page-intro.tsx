@@ -1,14 +1,15 @@
-import { Icon, type IconName } from "./icon";
+﻿import { Icon, type IconName } from "./icon";
 
-type Model = "skills" | "connect" | "updates" | "article";
+type Model = "skills" | "connect" | "updates" | "article" | "manual";
 const modelLabels: Record<Model, string> = {
   skills: "SKILL MATRIX",
   connect: "CONNECTION NODE",
   updates: "RELEASE ARCHIVE",
   article: "RELEASE RECORD",
+  manual: "REFERENCE MANUAL",
 };
 const modelIcons: Record<Model, IconName> = {
-  skills: "skills", connect: "connect", updates: "updates", article: "document",
+  skills: "skills", connect: "connect", updates: "updates", article: "document", manual: "book",
 };
 
 function HoloModel({ model }: { model: Model }) {
@@ -60,6 +61,16 @@ function HoloModel({ model }: { model: Model }) {
             <path d="M122 67h76" stroke="#ffe4a0" strokeWidth="4" strokeDasharray="4 4"/>
             <circle cx="160" cy="67" r="8" fill="#ffb45a"/>
           </>}
+          {model === "manual" && <>
+            <path d="M160 30 232 62v82l-72 30-72-30V62Z" fill="#5d2624" opacity=".55"/>
+            <path d="M160 24 224 54v76l-64 28-64-28V54Z" fill="url(#model-face)"/>
+            <path d="M160 24v134M160 54l64-0v76l-64 28-64-28V54Z" stroke="#ffd495"/>
+            <path d="M124 74h22m-22 12h30m-30 12h18m42-24h30m-30 12h22m-22 12h28" stroke="#ffe0a0" opacity=".85"/>
+            <path d="M132 132c16-14 32 12 48-2s32 6 40-6" stroke="#8ce5ff" strokeWidth="1.5" strokeDasharray="4 3"/>
+            <circle cx="132" cy="132" r="4" fill="#fff0c2" stroke="none"/>
+            <circle cx="220" cy="124" r="4" fill="#fff0c2" stroke="none"/>
+            <circle cx="160" cy="122" r="3" fill="#ffad55" stroke="none"/>
+          </>}
           {(model === "updates" || model === "article") && <>
             <g transform="translate(12 8)" opacity=".65"><path d="m115 40 68-15 25 16v72l-68 16-25-17Z" fill="#6d2727"/></g>
             <path d="m105 38 69-15 24 16v72l-69 16-24-17Z" fill="url(#model-face)"/>
@@ -73,18 +84,17 @@ function HoloModel({ model }: { model: Model }) {
   );
 }
 
-export function PageIntro({ model, eyebrow, title, children }: {
-  model: Model; eyebrow: string; title: string; children: React.ReactNode;
+export function PageIntro({ model, eyebrow, title, children, showHologram = true, hologram }: {
+  model: Model; eyebrow: string; title: string; children: React.ReactNode; showHologram?: boolean; hologram?: React.ReactNode;
 }) {
   return (
-    <section className="page-intro">
+    <section className={"page-intro" + (showHologram ? "" : " no-hologram")}>
       <div>
         <div className="eyebrow"><Icon name={modelIcons[model]}/> {eyebrow}</div>
         <h1>{title}</h1>
         <p className="intro">{children}</p>
       </div>
-      <HoloModel model={model}/>
+      {showHologram && (hologram ?? <HoloModel model={model}/>)}
     </section>
   );
 }
-

@@ -1,6 +1,6 @@
-import type { SVGProps } from "react";
+﻿import type { SVGProps } from "react";
 
-export type IconName = "skills" | "updates" | "connect" | "github" | "arrow-right" | "arrow-left" | "external" | "copy" | "check" | "terminal" | "globe" | "open" | "close" | "document" | "layers" | "book" | "activity";
+export type IconName = "skills" | "updates" | "connect" | "github" | "arrow-right" | "arrow-left" | "external" | "copy" | "check" | "terminal" | "globe" | "open" | "close" | "document" | "layers" | "book" | "activity" | "code" | "cursor";
 
 export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconName }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -21,7 +21,8 @@ export function Icon({ name, ...props }: SVGProps<SVGSVGElement> & { name: IconN
     layers: <><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></>,
     book: <><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/></>,
     activity: <path d="M2 12h5l3-8 4 16 3-8h5"/>,
+    code: <><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 5l-4 14"/></>,
+    cursor: <><path d="m4 3 8 18 2.4-6.8L21 12 4 3Z"/><path d="m14.4 14.2 3.3 3.3"/></>,
   };
   return <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" {...props}>{paths[name]}</svg>;
 }
-

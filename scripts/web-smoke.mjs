@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+﻿import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
 import { URL } from "node:url";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
@@ -20,11 +20,14 @@ try {
     server.once("exit", code => { clearTimeout(timer); reject(new Error("Next exited: " + code)); });
   });
   for (const [path, expected] of [
-    ["/", "Engineering context"],
+    ["/", "Engineering rules and skills"],
     ["/skills", "Engineering skills"],
+    ["/manual", "Using VERONICA"],
     ["/connect", "Connect your agent"],
-    ["/updates", "Updates"],
+    ["/updates", "Release notes"],
+    ["/updates/engineering-skills-enhancement", "Expanded skills, rule bindings and a usage manual"],
     ["/updates/veronica-1-0", "The first VERONICA release"],
+    ["/skills/design-api-contracts", "API contracts"],
   ]) {
     const response = await globalThis.fetch(base + path);
     assert.equal(response.status, 200, path);

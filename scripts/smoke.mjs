@@ -81,7 +81,7 @@ try {
   const skillPayload = JSON.parse(skill.content[0].text);
   assert.equal(skillPayload.id, "design-tests");
   assert.deepEqual(skillPayload.rules, ["MASTER.md", "rules/TESTING.md", "rules/AI-AGENT-WORKFLOW.md"]);
-  assert(skillPayload.markdown.includes("Required rules"));
+  assert(/## Required rules/i.test(skillPayload.markdown));
   console.log("PASS engineering skill discovery, retrieval and rulebook bindings");
   const skillClient = new SkillsClient(client);
   assert.equal(skillClient.supported, true);

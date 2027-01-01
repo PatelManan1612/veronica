@@ -1,6 +1,6 @@
 {
   "name": "veronica",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A modular TypeScript MCP server providing engineering rulebooks and reusable skills for AI agents.",
   "keywords": [
     "mcp",

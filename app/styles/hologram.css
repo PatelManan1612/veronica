@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #100d12;
   --panel: #20151b;
   --line: #3c2930;
@@ -33,7 +33,7 @@
   box-shadow: 0 0 10px #ff914b99;
 }
 .hologram-scene { position: relative; overflow: hidden; }
-.hologram .orbit-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 8px #e8703229); }
+.hologram .orbit-art { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 18px #00000055); }
 .shell-panel {
   transform-box: view-box;
   transform-origin: 220px 163px;
@@ -60,3 +60,4 @@
   .shell-panel { transition: none; }
   .core-light, .holo-scan { animation: none; }
 }
+

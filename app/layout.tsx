@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { publicSiteUrl, repositoryUrl } from "../web/site";
@@ -10,8 +10,8 @@ import "./styles/glass.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),
-  title: { default: "VERONICA — Engineering context for AI agents", template: "%s | VERONICA" },
-  description: "Explore engineering rules, reusable skills and release updates for the VERONICA MCP server.",
+  title: { default: "VERONICA — Engineering rules and skills for coding agents", template: "%s | VERONICA" },
+  description: "An open-source MCP server that serves an engineering rulebook and reusable skills to AI coding agents.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -28,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </Link>
             <nav aria-label="Main navigation">
               <Link href="/skills"><Icon name="skills"/> Skills</Link>
+              <Link href="/manual"><Icon name="book"/> Manual</Link>
               <Link href="/updates"><Icon name="updates"/> Updates</Link>
               <Link href="/connect"><Icon name="connect"/> Connect</Link>
             </nav>
@@ -37,12 +38,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <footer className="footer">
           <div className="shell footer-inner">
-            <span>VERONICA <span className="muted">/ Engineering context</span></span>
-            <div><Link href="/connect"><Icon name="connect"/> Get started</Link><Link href="/updates"><Icon name="updates"/> Updates</Link><a href={repositoryUrl}><Icon name="github"/> Repository <Icon name="external"/></a></div>
+            <span>VERONICA <span className="muted">/ Engineering rulebook and skills</span></span>
+            <div><Link href="/connect"><Icon name="connect"/> Connect</Link><Link href="/manual"><Icon name="book"/> Manual</Link><Link href="/updates"><Icon name="updates"/> Updates</Link><a href={repositoryUrl}><Icon name="github"/> Repository <Icon name="external"/></a></div>
           </div>
         </footer>
       </body>
     </html>
   );
 }
-

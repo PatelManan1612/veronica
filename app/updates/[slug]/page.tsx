@@ -23,7 +23,7 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
   return (
     <article className="shell inner-page article">
       <Link className="text-link" href="/updates"><Icon name="arrow-left"/> All updates</Link>
-      <PageIntro model="article" eyebrow={update.label + " / " + update.version} title={update.title}>{update.summary}</PageIntro>
+      <PageIntro model="article" eyebrow={update.version ? update.label + " / " + update.version : update.label} title={update.title} showHologram={false}>{update.summary}</PageIntro>
       <div className="article-body">{update.sections.map(section => <p key={section}>{section}</p>)}</div>
       <Link className="button primary" href="/connect"><Icon name="connect"/> Connect to VERONICA <Icon name="arrow-right"/></Link>
     </article>

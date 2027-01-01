@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { Icon } from "./icon";
@@ -7,8 +7,8 @@ export function Orbit() {
   const [open, setOpen] = useState(true);
 
   return (
-    <section className="hologram" aria-label="Interactive holographic model">
-      <div className="orbit-top"><span>FIG. 01</span><span>VERONICA HOLOGRAPHIC MODEL</span></div>
+    <section className="hologram" aria-label="Interactive system model">
+      <div className="orbit-top"><span>System model</span><span>VERONICA</span></div>
       <div id="hologram-scene" className={open ? "hologram-scene is-open" : "hologram-scene is-closed"}>
         <svg viewBox="0 0 440 350" className="orbit-art" aria-hidden="true" fill="none">
           <defs>
@@ -118,7 +118,7 @@ export function Orbit() {
         </svg>
       </div>
       <div className="orbit-bottom">
-        <span><i/> {open ? "PANELS OPEN" : "PANELS CLOSED"}</span>
+        <span><i/> {open ? "Panels open" : "Panels closed"}</span>
         <button className="holo-toggle" type="button" aria-expanded={open} aria-controls="hologram-scene" onClick={() => setOpen(!open)}>
           <Icon name={open ? "close" : "open"}/> {open ? "Close panels" : "Open panels"}
         </button>

@@ -9,6 +9,7 @@ export function GET() {
     "",
     "## Connect",
     "",
+    "- [Usage manual (routes, workflow, scenarios)](" + publicSiteUrl + "/manual)",
     "- [Connection guide](" + publicSiteUrl + "/connect)",
     "- MCP Streamable HTTP endpoint: " + publicMcpUrl,
     "- [Repository](" + repositoryUrl + ")",
@@ -26,7 +27,7 @@ export function GET() {
     "",
     "## Skill IDs",
     "",
-    ...skills.map(skill => "- " + skill.id + ": " + skill.summary),
+    ...skills.map(skill => "- " + skill.id + ": " + skill.description + " [details: " + publicSiteUrl + "/skills/" + skill.id + "]"),
     "",
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

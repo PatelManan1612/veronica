@@ -7,7 +7,9 @@ The Next.js App Router serves the public site and the existing MCP endpoints.
 | Route | Purpose |
 | --- | --- |
 | `/` | Platform introduction and latest announcement |
-| `/skills` | Engineering skill catalog |
+| `/skills` | Engineering skill catalog (cards link to detail pages) |
+| `/skills/[id]` | Individual skill detail: description, bound rules, MCP usage and example prompt |
+| `/manual` | Usage manual: routes, MCP surface, workflow and real scenarios |
 | `/connect` | Client configuration and copyable connection examples |
 | `/updates` | Announcement archive |
 | `/updates/[slug]` | Individual announcement |
@@ -23,7 +25,7 @@ Run `npm run check` and `npm run test:web` before deploying. The latter builds t
 
 ## Maintain the catalog and design
 
-The public catalog lives in `web/content.ts`. Tests check that its IDs match the MCP catalog. Update both when adding or removing a skill.
+The public catalog lives in `web/content.ts`. Tests check that its IDs match the MCP catalog. Update both when adding or removing a skill. The usage manual content lives in `web/manual-content.ts` and is rendered by `app/manual/page.tsx`; keep its route, tool and scenario descriptions aligned with the MCP server and rulebook bindings.
 
 Shared navigation and metadata live in `app/layout.tsx`. Global styles are loaded in cascade order from `app/styles/globals.css` (tokens, layout, spark canvases), `app/styles/hologram.css` (hologram scenes and motion), and `app/styles/glass.css` (frosted surfaces). The connection guide and illustration live in `web/components/`.
 

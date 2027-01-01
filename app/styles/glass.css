@@ -1,9 +1,8 @@
-:root {
-  --glass-border: #ffc99466;
-  --glass-fill: #2c1a1c7d;
-  --glass-shadow: 0 22px 46px -20px #070409d1, 0 8px 20px -10px #07040999, 0 1px 2px #07040966;
-  --glass-highlight: inset 0 1px 0 #ffe0b866, inset 1px 0 0 #ffc48e24, inset 0 -1px 0 #00000059,
-    inset 0 0 28px #ffb47a0d;
+﻿:root {
+  --glass-border: #ffc9943d;
+  --glass-fill: #2a191c8f;
+  --glass-shadow: 0 20px 42px -20px #050307d9, 0 8px 18px -10px #050307a8, 0 1px 0 #ffe0b81a;
+  --glass-highlight: inset 0 1px 0 #ffdca861, inset 0 0 0 1px #ffc99418, inset 0 -1px 0 #0000004d;
 }
 
 .header, .footer {
@@ -27,8 +26,9 @@
 .hero-copy > p, .intro, .skill-card p, .update-card p { text-shadow: 0 1px 2px #080509b0; }
 
 .skill-card, .update-card, .callout, .guide-panel, .hologram,
-.feature-strip > div, .page-hologram {
-  border: 0;
+.feature-strip > div, .page-hologram,
+.manual-toc a, .manual-card, .manual-row, .manual-step {
+  border: 1px solid var(--glass-border);
   background: var(--glass-fill);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
   backdrop-filter: blur(42px) saturate(185%) brightness(1.04);
@@ -37,7 +37,7 @@
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 .feature-strip { gap: 16px; border: 0; }
-.feature-strip > div, .feature-strip > div + div { padding: 22px; border: 0; }
+.feature-strip > div, .feature-strip > div + div { padding: 22px; border: 1px solid var(--glass-border); }
 .hologram, .page-hologram {
   overflow: hidden;
   background-color: var(--glass-fill);
@@ -55,10 +55,12 @@
   background: repeating-linear-gradient(0deg, transparent 0 3px, #ffd18a0c 3px 4px);
 }
 .guide-header, .article-body { border-color: var(--glass-border); }
-.skill-card:hover, .update-card:hover, .feature-strip > div:hover {
+.skill-card:hover, .update-card:hover, .feature-strip > div:hover,
+.manual-toc a:hover, .manual-card:hover, .manual-row:hover, .manual-step:hover {
   transform: translateY(-3px);
-  box-shadow: inset 0 1px 0 #ffe0b879, inset 1px 0 0 #ffc48e24, inset 0 -1px 0 #00000052,
-    0 24px 48px -20px #070409d9, 0 8px 18px -10px #07040999, 0 1px 2px #07040959;
+  border-color: #ffc99470;
+  box-shadow: inset 0 1px 0 #ffe0b885, inset 0 0 0 1px #ffc9941f, inset 0 -1px 0 #00000045,
+    0 26px 52px -22px #070409e6, 0 10px 22px -10px #070409a6, 0 0 0 1px #ffb46a14;
 }
 
 .nav nav a, .repo-link, .footer a, .button, .text-link, .holo-toggle,
@@ -74,7 +76,7 @@ svg[aria-hidden="true"] { flex-shrink: 0; }
   color: var(--accent);
 }
 .button, .repo-link, .holo-toggle, .copy, .client-options button {
-  border: 0;
+  border: 1px solid #ffc9942e;
   background: #49262cc4;
   box-shadow: inset 0 1px 0 #ffce9850, inset 0 -1px 0 #00000040,
     0 2px 5px -2px #09050b80, 0 8px 18px -10px #09050b99;
@@ -112,6 +114,8 @@ svg[aria-hidden="true"] { flex-shrink: 0; }
   margin-bottom: 34px;
 }
 .page-intro .intro { margin-bottom: 0; }
+.page-intro.no-hologram { grid-template-columns: 1fr; }
+.page-intro.no-hologram .intro { max-width: 720px; }
 .page-hologram { position: relative; padding: 10px 14px; color: #f2b575; }
 .model-label {
   display: flex;
@@ -139,3 +143,6 @@ svg[aria-hidden="true"] { flex-shrink: 0; }
   .skill-card:hover, .update-card:hover, .feature-strip > div:hover,
   .button:hover, .repo-link:hover, .holo-toggle:hover, .copy:hover, .client-options button:hover { transform: none; }
 }
+
+
+

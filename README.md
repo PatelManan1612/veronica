@@ -1,6 +1,6 @@
 # VERONICA
 
-VERONICA is a modular MCP server with an Engineering Rulebook, reusable engineering skills, and a Next.js public site. Version 1.0.0 supports local HTTP and stdio clients.
+VERONICA is a modular MCP server with an Engineering Rulebook, reusable engineering skills, and a Next.js public site. Version 1.1.0 supports local HTTP and stdio clients.
 
 ## Public access
 
